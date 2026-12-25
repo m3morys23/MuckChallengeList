@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-25T17:00:59.005+00:00",
+    "updated": "2026-12-25T17:04:53.093Z",
     "editors": [
         {
             "role": "owner",
@@ -24,6 +24,23 @@
             "bypass": "CBF",
             "percentToQualify": 100,
             "path": "id_148799001"
+        },
+        {
+            "path": "id_149108198",
+            "password": "",
+            "records": [],
+            "id": 149108198,
+            "name": "Stereo Madness",
+            "listName": "RedStaR",
+            "author": "RedStaR",
+            "creators": [
+                "RedStaR"
+            ],
+            "verifier": "RedStaR",
+            "verification": "https://www.youtube.com/watch?v=oEe2p6CRaLM",
+            "fps": "240",
+            "bypass": "CBF",
+            "percentToQualify": 100
         }
     ]
 }
