@@ -68,6 +68,9 @@ header {
 .muted {
     color: var(--color-muted);
 }
+.page-list .level-container .level .stats {
+    flex-wrap: wrap;
+}
 .page-list .meta .rules {
     display: flex;
     flex-direction: column;

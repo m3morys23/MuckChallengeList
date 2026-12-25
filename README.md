@@ -3,33 +3,20 @@
 [The Shitty List](https://tsl.pages.dev/) 템플릿으로 만든 지오메트리 대시 챌린지리스트입니다.
 템플릿 사용 조건이므로 사이트 오른쪽의 TheShittyList 표기는 지우지 마세요. (템플릿 제작: Prometheus, Emonadeo)
 
-## 자주 하는 일
+## 레벨 추가 (프로그램)
 
-| 하고 싶은 일 | 고칠 파일 |
-|---|---|
-| 사이트 이름, 제출 폼, 디스코드, 규칙, 점수 | `js/config.js` |
-| 순위 바꾸기 | `data/_list.json` (위에서부터 1위) |
-| 레벨 정보, 기록 | `data/레벨파일.json` |
-| 운영진 | `data/_editors.json` |
-| 색 | `css/custom.css` 맨 위 |
+`tools/레벨 추가.bat`을 더블클릭하고 양식을 채운 뒤 **사이트에 적용**을 누릅니다.
 
-### 레벨 추가
+- `placement`에 적은 순위로 들어가고, 그 자리부터 아래 레벨은 한 칸씩 내려갑니다.
+- 같은 ID의 레벨을 다시 넣으면 내용을 고치고 새 순위로 옮깁니다. 기록은 유지됩니다.
+- 사이트에는 최대 5분쯤 뒤에 나타납니다.
+- Python과 GitHub CLI(`gh auth login`)가 필요하고, 저장소를 수정할 권한이 있는 계정이어야 합니다.
 
-1. `data/example1.json`을 복사해 `data/mylevel.json`처럼 이름을 바꿉니다. 파일 이름은 영어와 숫자를 권장합니다.
-2. 내용을 고칩니다. `verification`에는 유튜브 주소를 넣습니다.
-3. `data/_list.json`의 원하는 순위 자리에 `"mylevel"`을 넣습니다. `.json`은 빼고 적습니다.
+사이트는 이 저장소의 `data/all.json`을 읽습니다. `data`의 다른 파일(기록, 운영진)을 직접 고쳤다면, 프로그램으로 레벨을 적용할 때 `all.json`에 함께 반영됩니다.
 
-### 기록 추가
+## 디자인과 설정
 
-레벨 파일의 `records` 안에 넣습니다. 모바일이면 `"mobile": true`를 추가합니다.
-
-```json
-{ "user": "닉네임", "link": "영상 주소", "percent": 100, "hz": 240 }
-```
-
-항목 사이에는 쉼표가 있어야 하고, 마지막 항목 뒤에는 없어야 합니다.
-
-운영진 `role`: `owner`, `admin`, `helper`, `trial`, `dev`
+이름, 규칙, 점수는 `js/config.js`, 색은 `css/custom.css`에서 바꿉니다.
 
 ## 내 컴퓨터에서 보기
 
@@ -43,4 +30,4 @@ python -m http.server 8000
 
 공개 주소: https://muckchallengelist.pages.dev/
 
-파일을 고친 뒤 `index.html`, `list_icon.png`, `assets`, `css`, `data`, `js`를 zip으로 묶어 Cloudflare의 `muckchallengelist` 프로젝트에서 새 배포(Create deployment)로 올립니다. GitHub에서 고친 내용은 이 주소에 자동으로 반영되지 않습니다.
+`data`를 뺀 나머지(디자인, 설정, 코드)를 고쳤을 때만 Cloudflare에 다시 올립니다. `index.html`, `list_icon.png`, `assets`, `css`, `data`, `js`를 zip으로 묶어 `muckchallengelist` 프로젝트에서 새 배포(Create deployment)로 올리세요.

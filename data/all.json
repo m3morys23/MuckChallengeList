@@ -1,0 +1,117 @@
+{
+    "updated": "2026-12-25T16:32:31.852+00:00",
+    "editors": [
+        {
+            "role": "owner",
+            "name": "운영자 이름",
+            "link": ""
+        }
+    ],
+    "levels": [
+        {
+            "id": 1,
+            "name": "예시 레벨 1",
+            "author": "예시 업로더",
+            "creators": [
+                "제작자 1",
+                "제작자 2"
+            ],
+            "verifier": "예시 베리파이어",
+            "verification": "",
+            "percentToQualify": 100,
+            "password": "",
+            "records": [
+                {
+                    "user": "예시 플레이어 A",
+                    "link": "",
+                    "percent": 100,
+                    "hz": 240
+                }
+            ],
+            "path": "example1"
+        },
+        {
+            "id": 2,
+            "name": "예시 레벨 2",
+            "author": "예시 업로더",
+            "creators": [],
+            "verifier": "예시 업로더",
+            "verification": "",
+            "percentToQualify": 100,
+            "password": "",
+            "records": [
+                {
+                    "user": "예시 플레이어 A",
+                    "link": "",
+                    "percent": 100,
+                    "hz": 240
+                },
+                {
+                    "user": "예시 플레이어 B",
+                    "link": "",
+                    "percent": 100,
+                    "hz": 60,
+                    "mobile": true
+                }
+            ],
+            "path": "example2"
+        },
+        {
+            "id": 3,
+            "name": "예시 레벨 3",
+            "author": "예시 업로더",
+            "creators": [],
+            "verifier": "예시 베리파이어",
+            "verification": "",
+            "percentToQualify": 100,
+            "password": "",
+            "records": [
+                {
+                    "user": "예시 플레이어 B",
+                    "link": "",
+                    "percent": 100,
+                    "hz": 60,
+                    "mobile": true
+                },
+                {
+                    "user": "예시 플레이어 C",
+                    "link": "",
+                    "percent": 100,
+                    "hz": 144
+                }
+            ],
+            "path": "example3"
+        },
+        {
+            "id": 4,
+            "name": "예시 레벨 4",
+            "author": "예시 업로더",
+            "creators": [],
+            "verifier": "예시 업로더",
+            "verification": "",
+            "percentToQualify": 100,
+            "password": "",
+            "records": [
+                {
+                    "user": "예시 플레이어 C",
+                    "link": "",
+                    "percent": 100,
+                    "hz": 144
+                }
+            ],
+            "path": "example4"
+        },
+        {
+            "id": 5,
+            "name": "예시 레벨 5",
+            "author": "예시 업로더",
+            "creators": [],
+            "verifier": "예시 베리파이어",
+            "verification": "",
+            "percentToQualify": 100,
+            "password": "",
+            "records": [],
+            "path": "example5"
+        }
+    ]
+}

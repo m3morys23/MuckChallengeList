@@ -1,49 +1,57 @@
 import { round, score } from './score.js';
 
 /**
- * Path to directory containing `_list.json` and all levels
+ * 데이터 주소. 앞에서부터 시도합니다.
+ * 1. GitHub: 레벨 추가 프로그램이 고치는 최신 데이터
+ * 2. 사이트에 함께 올린 사본: GitHub에 접속할 수 없을 때만 사용
  */
-const dir = 'data';
+const sources = [
+    'https://raw.githubusercontent.com/m3morys23/MuckChallengeList/main/data/all.json',
+    'data/all.json',
+];
 
-export async function fetchList() {
-    const listResult = await fetch(`${dir}/_list.json`);
-    try {
-        const list = await listResult.json();
-        return await Promise.all(
-            list.map(async (path, rank) => {
-                const levelResult = await fetch(`${dir}/${path}.json`);
-                try {
-                    const level = await levelResult.json();
-                    return [
-                        {
-                            ...level,
-                            path,
-                            records: level.records.sort(
-                                (a, b) => b.percent - a.percent,
-                            ),
-                        },
-                        null,
-                    ];
-                } catch {
-                    console.error(`Failed to load level #${rank + 1} ${path}.`);
-                    return [null, path];
-                }
-            }),
-        );
-    } catch {
-        console.error(`Failed to load list.`);
-        return null;
+let bundle;
+
+function fetchBundle() {
+    bundle ??= loadBundle();
+    return bundle;
+}
+
+async function loadBundle() {
+    for (const url of sources) {
+        try {
+            const result = await fetch(url, { cache: 'no-cache' });
+            if (result.ok) {
+                return await result.json();
+            }
+        } catch {
+            // 다음 주소를 시도
+        }
     }
+    console.error('Failed to load list.');
+    return null;
+}
+
+/** 레벨마다 [레벨, 오류] 형태로 돌려줍니다. */
+export async function fetchList() {
+    const data = await fetchBundle();
+    return (
+        data?.levels.map((level) => [
+            {
+                ...level,
+                name: level.listName || level.name,
+                gameName: level.name,
+                records: [...level.records].sort(
+                    (a, b) => b.percent - a.percent,
+                ),
+            },
+            null,
+        ]) ?? null
+    );
 }
 
 export async function fetchEditors() {
-    try {
-        const editorsResults = await fetch(`${dir}/_editors.json`);
-        const editors = await editorsResults.json();
-        return editors;
-    } catch {
-        return null;
-    }
+    return (await fetchBundle())?.editors ?? null;
 }
 
 export async function fetchLeaderboard() {

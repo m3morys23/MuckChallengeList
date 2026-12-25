@@ -40,6 +40,7 @@ export default {
             <div class="level-container" ref="detail">
                 <div class="level" v-if="level">
                     <h1>{{ level.name }}</h1>
+                    <p v-if="level.gameName !== level.name" class="muted">게임 내 이름: {{ level.gameName }}</p>
                     <LevelAuthors :author="level.author" :creators="level.creators" :verifier="level.verifier"></LevelAuthors>
                     <iframe v-if="video" class="video" id="videoframe" :src="video" :title="level.name + ' 영상'" allowfullscreen></iframe>
                     <div v-else class="video no-video"><p>아직 등록된 영상이 없습니다</p></div>
@@ -52,9 +53,17 @@ export default {
                             <div class="type-title-sm">ID</div>
                             <p>{{ level.id }}</p>
                         </li>
-                        <li>
+                        <li v-if="level.fps">
+                            <div class="type-title-sm">FPS</div>
+                            <p>{{ level.fps }}</p>
+                        </li>
+                        <li v-if="level.bypass">
+                            <div class="type-title-sm">Bypass / CBF</div>
+                            <p>{{ level.bypass }}</p>
+                        </li>
+                        <li v-if="level.password">
                             <div class="type-title-sm">비밀번호</div>
-                            <p>{{ level.password || '없음' }}</p>
+                            <p>{{ level.password }}</p>
                         </li>
                     </ul>
                     <h2>기록</h2>
@@ -136,7 +145,7 @@ export default {
         // Error handling
         if (!this.list) {
             this.errors = [
-                "리스트를 불러오지 못했습니다. data/_list.json 파일을 확인해 주세요.",
+                "리스트를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.",
             ];
         } else {
             this.errors.push(
