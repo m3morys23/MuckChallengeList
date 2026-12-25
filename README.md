@@ -3,7 +3,11 @@
 [The Shitty List](https://tsl.pages.dev/) 템플릿으로 만든 지오메트리 대시 챌린지리스트입니다.
 템플릿 사용 조건이므로 사이트 오른쪽의 TheShittyList 표기는 지우지 마세요. (템플릿 제작: Prometheus, Emonadeo)
 
-## 레벨 추가 (프로그램)
+## 레벨 추가 (관리자 페이지)
+
+https://muckchallengelist.pages.dev/admin/ 에서 관리자 키로 들어갑니다. 키는 이 저장소의 Contents 권한이 Read and write인 GitHub fine-grained token입니다. 키를 저장소나 채팅에 올리지 마세요.
+
+## 레벨 추가 (컴퓨터 프로그램)
 
 `tools/레벨 추가.bat`을 더블클릭하고 양식을 채운 뒤 **사이트에 적용**을 누릅니다.
 
@@ -30,4 +34,4 @@ python -m http.server 8000
 
 공개 주소: https://muckchallengelist.pages.dev/
 
-`data`를 뺀 나머지(디자인, 설정, 코드)를 고쳤을 때만 Cloudflare에 다시 올립니다. `index.html`, `list_icon.png`, `assets`, `css`, `data`, `js`를 zip으로 묶어 `muckchallengelist` 프로젝트에서 새 배포(Create deployment)로 올리세요.
+`data`를 뺀 나머지(디자인, 설정, 코드)를 고쳤을 때만 Cloudflare에 다시 올립니다. `index.html`, `list_icon.png`, `_headers`, `admin`, `assets`, `css`, `data`, `js`를 zip으로 묶어 `muckchallengelist` 프로젝트에서 새 배포(Create deployment)로 올리세요.

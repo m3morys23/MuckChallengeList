@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex, nofollow" />
+        <meta name="referrer" content="no-referrer" />
+        <!-- 키를 다루는 화면이라 외부 스크립트를 막고 GitHub 에만 접속하게 한다 -->
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'"
+        />
+        <title>MuckChallengeList 관리</title>
+        <link rel="icon" href="/list_icon.png" />
+        <link rel="stylesheet" href="/admin/admin.css" />
+        <script type="module" src="/admin/admin.js"></script>
+    </head>
+    <body>
+        <header>
+            <h1>MuckChallengeList 관리</h1>
+            <a href="/">사이트 보기</a>
+            <button id="logout" class="plain" hidden>로그아웃</button>
+        </header>
+
+        <main id="login">
+            <form id="login-form">
+                <label for="token">관리자 키</label>
+                <input id="token" type="password" autocomplete="off" spellcheck="false" required />
+                <label class="check"><input id="remember" type="checkbox" /> 이 기기에서 기억하기 (내 기기에서만 켜세요)</label>
+                <button>들어가기</button>
+            </form>
+        </main>
+
+        <main id="panel" hidden>
+            <section>
+                <label for="form">레벨 양식 (여러 개를 이어서 붙여넣어도 됩니다)</label>
+                <textarea id="form" rows="14" spellcheck="false"></textarea>
+                <div class="row">
+                    <button id="apply">사이트에 적용</button>
+                    <button id="clear" class="plain">양식 비우기</button>
+                </div>
+            </section>
+            <section>
+                <h2>현재 순위</h2>
+                <ol id="board"></ol>
+                <div class="row">
+                    <button id="refresh" class="plain">새로고침</button>
+                    <button id="delete" class="danger">선택한 레벨 삭제</button>
+                </div>
+            </section>
+        </main>
+        <p id="status" role="status"></p>
+
+        <dialog id="confirm">
+            <h2>레벨을 삭제할까요?</h2>
+            <p id="confirm-names"></p>
+            <p>기록도 함께 삭제됩니다.</p>
+            <div class="row">
+                <button id="confirm-yes" class="danger">삭제</button>
+                <button id="confirm-no" class="plain">취소</button>
+            </div>
+        </dialog>
+    </body>
+</html>

@@ -1,0 +1,67 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+    margin: 0;
+    background: #f6f6f2;
+    color: #17181c;
+    font: 500 1rem/1.6 "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    padding: 0.75rem 1.25rem;
+    background: #17181c;
+    color: #f6f6f2;
+}
+header h1 { margin: 0 auto 0 0; font-size: 1.15rem; }
+header a { color: inherit; }
+h2 { margin: 0 0 0.5rem; font-size: 1rem; }
+main { max-width: 64rem; margin: 0 auto; padding: 1.5rem 1.25rem 0; }
+#login { max-width: 26rem; }
+#login-form { display: grid; gap: 0.75rem; }
+#panel { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; }
+label { display: block; font-weight: 700; margin-bottom: 0.5rem; }
+label.check { font-weight: 500; margin: 0; }
+input[type="password"],
+textarea,
+#board {
+    width: 100%;
+    margin: 0;
+    padding: 0.75rem;
+    border: 1px solid #a5a69e;
+    border-radius: 0.5rem;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+textarea { resize: vertical; }
+#board { list-style: none; max-height: 28rem; overflow-y: auto; }
+#board label { display: flex; gap: 0.6rem; margin: 0; padding: 0.25rem 0; font-weight: 500; }
+#board .rank { min-width: 2.75rem; font-weight: 700; }
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+button {
+    padding: 0.6rem 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: #ffd02e;
+    color: #17181c;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+button.plain { background: #e0e0d6; }
+button.danger { background: #b3261e; color: #fff; }
+button:disabled { opacity: 0.5; cursor: default; }
+:focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
+#status { max-width: 64rem; margin: 0 auto; padding: 1rem 1.25rem 2rem; white-space: pre-line; }
+#status.error { color: #b3261e; font-weight: 700; }
+dialog { max-width: 26rem; border: 0; border-radius: 0.75rem; padding: 1.5rem; }
+dialog::backdrop { background: rgb(0 0 0 / 50%); }
+#confirm-names { white-space: pre-line; font-weight: 700; }
+@media (max-width: 720px) {
+    #panel { grid-template-columns: 1fr; }
+}
