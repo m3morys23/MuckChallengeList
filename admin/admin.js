@@ -1,5 +1,5 @@
 import { GitHub, isLive } from './github.js';
-import { TEMPLATE, UserError, displayName, insertLevel, parseForms } from './levels.js';
+import { TEMPLATE, UserError, insertLevel, parseForms } from './levels.js';
 
 const KEY = 'mcl-admin-key';
 const $ = (id) => document.getElementById(id);
@@ -53,10 +53,10 @@ function show(levels) {
             const name = document.createElement('span');
             box.type = 'checkbox';
             box.value = level.path;
-            box.dataset.name = displayName(level);
+            box.dataset.name = level.name;
             rank.className = 'rank';
             rank.textContent = `${i + 1}위`;
-            name.textContent = displayName(level);
+            name.textContent = level.name;
             label.append(box, rank, name);
             item.append(label);
             return item;
@@ -131,7 +131,7 @@ $('apply').addEventListener('click', () => {
         for (const { placement, level } of forms) {
             const result = insertLevel(levels, placement, level);
             levels = result.levels;
-            const name = displayName(level);
+            const name = level.name;
             notes.push(
                 result.before
                     ? `${name}: 이미 있던 레벨이라 내용을 고쳤습니다 (${result.before}위 → ${result.rank}위)`
@@ -141,7 +141,7 @@ $('apply').addEventListener('click', () => {
                 notes.push(`레벨이 모자라 ${placement}위 대신 맨 끝인 ${result.rank}위에 넣었습니다`);
             }
         }
-        const names = forms.map(({ level }) => displayName(level)).join(', ');
+        const names = forms.map(({ level }) => level.name).join(', ');
         const updated = await github.save(old, levels, `레벨 추가: ${names}`);
         show(levels);
         $('form').value = TEMPLATE;
@@ -171,7 +171,7 @@ $('confirm-yes').addEventListener('click', () => {
             throw new UserError('이미 삭제된 레벨입니다.');
         }
         const levels = old.levels.filter((l) => !paths.has(l.path));
-        const names = gone.map(displayName).join(', ');
+        const names = gone.map((l) => l.name).join(', ');
         const updated = await github.save(old, levels, `레벨 삭제: ${names}`);
         show(levels);
         watch(`삭제했습니다: ${names}`, updated);

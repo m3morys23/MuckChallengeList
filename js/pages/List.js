@@ -40,7 +40,6 @@ export default {
             <div class="level-container" ref="detail">
                 <div class="level" v-if="level">
                     <h1>{{ level.name }}</h1>
-                    <p v-if="level.gameName !== level.name" class="muted">게임 내 이름: {{ level.gameName }}</p>
                     <LevelAuthors :author="level.author" :creators="level.creators" :verifier="level.verifier"></LevelAuthors>
                     <iframe v-if="video" class="video" id="videoframe" :src="video" :title="level.name + ' 영상'" allowfullscreen></iframe>
                     <div v-else class="video no-video"><p>아직 등록된 영상이 없습니다</p></div>

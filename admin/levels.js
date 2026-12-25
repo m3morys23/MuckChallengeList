@@ -86,7 +86,7 @@ function checkForm(form) {
         level: {
             id: Number(id),
             name,
-            listName: form.listName || name,
+            listName: form.listName || verifier, // 플레이어 순위에 표시할 이름
             author: publisher,
             creators: creators.length ? creators : [publisher],
             verifier,
@@ -134,5 +134,3 @@ export function insertLevel(levels, placement, level) {
     });
     return { levels: next, rank: index + 1, before: old ? oldIndex + 1 : null };
 }
-
-export const displayName = (level) => level.listName || level.name;

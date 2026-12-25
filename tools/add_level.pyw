@@ -100,7 +100,7 @@ def check_form(form):
     return int(placement[1]), {
         'id': int(level_id),
         'name': name,
-        'listName': form.get('listName') or name,
+        'listName': form.get('listName') or verifier,  # 플레이어 순위에 표시할 이름
         'author': publisher,
         'creators': creators or [publisher],
         'verifier': verifier,
@@ -140,10 +140,6 @@ def insert_level(levels, placement, level):
     index = min(placement, len(rest) + 1) - 1
     rest.insert(index, new)
     return rest, index + 1, before
-
-
-def display_name(level):
-    return level.get('listName') or level['name']
 
 
 # ---------- GitHub ----------
@@ -250,14 +246,14 @@ def add_levels(text):
     new, notes = old, []
     for placement, level in forms:
         new, rank, before = insert_level(new, placement, level)
-        title = display_name(level)
+        title = level['name']
         if before:
             notes.append(f'{title}: 이미 있던 레벨이라 내용을 고쳤습니다 ({before}위 → {rank}위)')
         else:
             notes.append(f'{title}: {rank}위에 추가했습니다')
         if rank < placement:
             notes.append(f'  레벨이 모자라 {placement}위 대신 맨 끝인 {rank}위에 넣었습니다')
-    updated = save_list(commit, old, new, editors, '레벨 추가: ' + ', '.join(display_name(l) for _, l in forms))
+    updated = save_list(commit, old, new, editors, '레벨 추가: ' + ', '.join(l['name'] for _, l in forms))
     return new, notes, updated
 
 
@@ -267,7 +263,7 @@ def delete_levels(paths):
     if not gone:
         raise UserError('이미 삭제된 레벨입니다.')
     new = [l for l in old if l['path'] not in paths]
-    names = ', '.join(display_name(l) for l in gone)
+    names = ', '.join(l['name'] for l in gone)
     updated = save_list(commit, old, new, editors, f'레벨 삭제: {names}')
     return new, [f'삭제했습니다: {names}'], updated
 
@@ -332,7 +328,7 @@ def main():
         levels[:] = new
         board.delete(0, 'end')
         for i, level in enumerate(levels, 1):
-            board.insert('end', f' {i}위  {display_name(level)}')
+            board.insert('end', f' {i}위  {level['name']}')
 
     def run(message, work, done):
         """인터넷 작업은 다른 스레드에서 하고 결과만 화면 스레드로 넘긴다."""
@@ -414,7 +410,7 @@ def main():
         if not chosen:
             status.set('오른쪽 목록에서 삭제할 레벨을 먼저 고르세요. Ctrl을 누르면 여러 개를 고를 수 있습니다.')
             return
-        names = '\n'.join(display_name(l) for l in chosen)
+        names = '\n'.join(l['name'] for l in chosen)
         if messagebox.askyesno('레벨 삭제', f'아래 레벨과 그 기록을 리스트에서 삭제할까요?\n\n{names}'):
             paths = {l['path'] for l in chosen}
             run('삭제하는 중...', lambda: delete_levels(paths), saved)

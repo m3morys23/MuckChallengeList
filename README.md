@@ -12,6 +12,7 @@ https://muckchallengelist.pages.dev/admin/ 에서 관리자 키로 들어갑니�
 `tools/레벨 추가.bat`을 더블클릭하고 양식을 채운 뒤 **사이트에 적용**을 누릅니다.
 
 - `placement`에 적은 순위로 들어가고, 그 자리부터 아래 레벨은 한 칸씩 내려갑니다.
+- `name on list`는 플레이어 순위에 표시할 이름입니다. 비우면 `verifier`를 씁니다.
 - 같은 ID의 레벨을 다시 넣으면 내용을 고치고 새 순위로 옮깁니다. 기록은 유지됩니다.
 - 사이트에는 최대 5분쯤 뒤에 나타납니다.
 - Python과 GitHub CLI(`gh auth login`)가 필요하고, 저장소를 수정할 권한이 있는 계정이어야 합니다.

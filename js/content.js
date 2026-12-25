@@ -39,8 +39,6 @@ export async function fetchList() {
         data?.levels.map((level) => [
             {
                 ...level,
-                name: level.listName || level.name,
-                gameName: level.name,
                 records: [...level.records].sort(
                     (a, b) => b.percent - a.percent,
                 ),
@@ -68,10 +66,11 @@ export async function fetchLeaderboard() {
             return;
         }
 
-        // Verification
+        // Verification (listName: 순위에 표시할 플레이어 이름)
+        const player = level.listName || level.verifier;
         const verifier = Object.keys(scoreMap).find(
-            (u) => u.toLowerCase() === level.verifier.toLowerCase(),
-        ) || level.verifier;
+            (u) => u.toLowerCase() === player.toLowerCase(),
+        ) || player;
         scoreMap[verifier] ??= {
             verified: [],
             completed: [],
