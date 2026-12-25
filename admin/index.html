@@ -33,17 +33,44 @@
 
         <main id="panel" hidden>
             <section>
-                <label for="form">레벨 양식 (여러 개를 이어서 붙여넣어도 됩니다)</label>
-                <textarea id="form" rows="14" spellcheck="false"></textarea>
-                <div class="row">
-                    <button id="apply">사이트에 적용</button>
-                    <button id="clear" class="plain">양식 비우기</button>
+                <div class="tabs" role="tablist">
+                    <button id="tab-level" role="tab" aria-controls="view-level" aria-selected="true">레벨 추가</button>
+                    <button id="tab-record" role="tab" aria-controls="view-record" aria-selected="false">기록 등재</button>
+                </div>
+
+                <div id="view-level" role="tabpanel" aria-labelledby="tab-level">
+                    <label for="form">레벨 양식 (여러 개를 이어서 붙여넣어도 됩니다)</label>
+                    <textarea id="form" rows="14" spellcheck="false"></textarea>
+                    <div class="row">
+                        <button id="apply">사이트에 적용</button>
+                        <button id="clear" class="plain">양식 비우기</button>
+                    </div>
+                </div>
+
+                <div id="view-record" role="tabpanel" aria-labelledby="tab-record" hidden>
+                    <form id="record-form" class="fields">
+                        <label for="record-level">레벨</label>
+                        <select id="record-level"></select>
+                        <label for="record-user">플레이어 이름</label>
+                        <input id="record-user" type="text" autocomplete="off" />
+                        <label for="record-link">클리어 영상 주소</label>
+                        <input id="record-link" type="text" inputmode="url" autocomplete="off" />
+                        <label for="record-hz">FPS</label>
+                        <input id="record-hz" type="text" inputmode="numeric" autocomplete="off" />
+                        <label class="check"><input id="record-mobile" type="checkbox" /> 모바일 기록</label>
+                        <div class="row"><button>기록 등재</button></div>
+                    </form>
+                    <h2 id="records-title"></h2>
+                    <ul id="records"></ul>
                 </div>
             </section>
             <section>
-                <h2>현재 순위</h2>
+                <h2>순위 변경</h2>
+                <p class="hint">화살표를 누르거나 순위 숫자를 고친 뒤 저장하세요.</p>
                 <ol id="board"></ol>
                 <div class="row">
+                    <button id="save-order" disabled>순위 저장</button>
+                    <button id="reset-order" class="plain" disabled>되돌리기</button>
                     <button id="refresh" class="plain">새로고침</button>
                     <button id="delete" class="danger">선택한 레벨 삭제</button>
                 </div>
@@ -52,9 +79,9 @@
         <p id="status" role="status"></p>
 
         <dialog id="confirm">
-            <h2>레벨을 삭제할까요?</h2>
+            <h2 id="confirm-title"></h2>
             <p id="confirm-names"></p>
-            <p>기록도 함께 삭제됩니다.</p>
+            <p id="confirm-note"></p>
             <div class="row">
                 <button id="confirm-yes" class="danger">삭제</button>
                 <button id="confirm-no" class="plain">취소</button>

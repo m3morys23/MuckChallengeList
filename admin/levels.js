@@ -134,3 +134,58 @@ export function insertLevel(levels, placement, level) {
     });
     return { levels: next, rank: index + 1, before: old ? oldIndex + 1 : null };
 }
+
+/** from번째 레벨을 to번째로 옮깁니다. (0부터 셈) */
+export function moveLevel(levels, from, to) {
+    const next = [...levels];
+    const [level] = next.splice(from, 1);
+    next.splice(Math.max(0, Math.min(to, next.length)), 0, level);
+    return next;
+}
+
+const sameName = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+/** 클리어 기록을 넣습니다. 같은 플레이어의 기록이 있으면 새 내용으로 바꿉니다. */
+export function addRecord(level, { user, link, hz, mobile }) {
+    const player = user.trim();
+    if (!player) {
+        throw new UserError('플레이어 이름을 적어 주세요.');
+    }
+    if (sameName(player, level.listName || level.verifier)) {
+        throw new UserError(`${player}님은 ${level.name}의 베리파이어라 이미 클리어 점수를 받고 있습니다.`);
+    }
+    if (hz.trim() && !(/^\d{1,5}$/.test(hz.trim()) && Number(hz) > 0)) {
+        throw new UserError('FPS는 숫자만 적어 주세요.');
+    }
+    const record = { user: player, link: recordLink(link), percent: 100 };
+    if (hz.trim()) {
+        record.hz = Number(hz);
+    }
+    if (mobile) {
+        record.mobile = true;
+    }
+    const index = level.records.findIndex((r) => sameName(r.user, player));
+    const records = [...level.records];
+    if (index < 0) {
+        records.push(record);
+    } else {
+        records[index] = record;
+    }
+    return { level: { ...level, records }, replaced: index >= 0 };
+}
+
+function recordLink(text) {
+    const value = text.trim();
+    if (!value) {
+        return '';
+    }
+    try {
+        const url = new URL(value.includes('://') ? value : `https://${value}`);
+        if (url.protocol === 'https:' && url.hostname.includes('.')) {
+            return url.href;
+        }
+    } catch {
+        // 아래에서 오류로 처리
+    }
+    throw new UserError('영상 주소가 올바르지 않습니다. https://로 시작하는 주소를 적어 주세요.');
+}

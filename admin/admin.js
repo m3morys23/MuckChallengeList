@@ -1,10 +1,16 @@
 import { GitHub, isLive } from './github.js';
-import { TEMPLATE, UserError, insertLevel, parseForms } from './levels.js';
+import { TEMPLATE, UserError, addRecord, insertLevel, moveLevel, parseForms } from './levels.js';
 
 const KEY = 'mcl-admin-key';
 const $ = (id) => document.getElementById(id);
 let github = null;
 let ticket = 0;
+let saved = []; // GitHub에 저장된 순서
+let order = []; // 화면에서 바꾸는 중인 순서
+let moved = new Set(); // 직접 옮긴 레벨
+
+const paths = (levels) => levels.map((l) => l.path).join('\n');
+const isDirty = () => paths(saved) !== paths(order);
 
 function say(text, error = false) {
     $('status').textContent = text;
@@ -17,7 +23,8 @@ function forget() {
     github = null;
     ticket++;
     $('token').value = '';
-    $('board').replaceChildren();
+    show([]);
+    $('record-form').reset();
     $('panel').hidden = true;
     $('logout').hidden = true;
     $('login').hidden = false;
@@ -27,6 +34,7 @@ function forget() {
 async function run(message, work) {
     const buttons = [...document.querySelectorAll('button')];
     buttons.forEach((b) => (b.disabled = true));
+    ticket++;
     say(message);
     try {
         await work();
@@ -40,28 +48,143 @@ async function run(message, work) {
         say(error instanceof UserError ? error.message : '예상하지 못한 오류가 났습니다. 새로고침한 뒤 순위를 확인해 주세요.', true);
     } finally {
         buttons.forEach((b) => (b.disabled = false));
+        drawBoard();
     }
 }
 
+/** 저장된 최신 목록으로 화면 전체를 다시 그립니다. */
 function show(levels) {
+    saved = levels;
+    order = levels;
+    moved = new Set();
+    const selected = $('record-level').value;
+    $('record-level').replaceChildren(
+        ...levels.map((level, i) => new Option(`${i + 1}위 ${level.name}`, level.path)),
+    );
+    if (levels.some((l) => l.path === selected)) {
+        $('record-level').value = selected;
+    }
+    drawBoard();
+    drawRecords();
+}
+
+function make(tag, props, ...children) {
+    const element = Object.assign(document.createElement(tag), props);
+    element.append(...children);
+    return element;
+}
+
+function move(from, to) {
+    moved.add(order[from].path);
+    order = moveLevel(order, from, to);
+    if (!isDirty()) {
+        moved.clear();
+    }
+    drawBoard();
+}
+
+function drawBoard() {
+    const checked = new Set(
+        [...document.querySelectorAll('#board input:checked')].map((box) => box.value),
+    );
     $('board').replaceChildren(
-        ...levels.map((level, i) => {
-            const item = document.createElement('li');
-            const label = document.createElement('label');
-            const box = document.createElement('input');
-            const rank = document.createElement('span');
-            const name = document.createElement('span');
-            box.type = 'checkbox';
-            box.value = level.path;
-            box.dataset.name = level.name;
-            rank.className = 'rank';
-            rank.textContent = `${i + 1}위`;
-            name.textContent = level.name;
-            label.append(box, rank, name);
-            item.append(label);
-            return item;
+        ...order.map((level, i) => {
+            const box = make('input', { type: 'checkbox', value: level.path, checked: checked.has(level.path) });
+            const rank = make('input', { type: 'text', inputMode: 'numeric', value: i + 1, ariaLabel: `${level.name} 순위` });
+            rank.addEventListener('change', () => {
+                const to = Number(rank.value);
+                if (Number.isInteger(to) && to >= 1) {
+                    move(i, to - 1);
+                } else {
+                    rank.value = i + 1;
+                }
+            });
+            const up = make('button', { type: 'button', textContent: '▲', disabled: i === 0, ariaLabel: `${level.name} 한 칸 위로` });
+            const down = make('button', { type: 'button', textContent: '▼', disabled: i === order.length - 1, ariaLabel: `${level.name} 한 칸 아래로` });
+            up.addEventListener('click', () => move(i, i - 1));
+            down.addEventListener('click', () => move(i, i + 1));
+            return make(
+                'li',
+                { className: moved.has(level.path) ? 'moved' : '' },
+                rank, make('label', {}, box, ` ${level.name}`), up, down,
+            );
         }),
     );
+    $('save-order').disabled = !isDirty();
+    $('reset-order').disabled = !isDirty();
+}
+
+function drawRecords() {
+    const level = saved.find((l) => l.path === $('record-level').value);
+    $('records-title').textContent = level ? `${level.name}의 기록 ${level.records.length}개` : '';
+    $('records').replaceChildren(
+        ...(level?.records ?? []).map((record) => {
+            const details = [record.hz && `${record.hz}FPS`, record.mobile && '모바일'].filter(Boolean).join(', ');
+            const remove = make('button', { type: 'button', className: 'danger', textContent: '삭제', ariaLabel: `${record.user} 기록 삭제` });
+            remove.addEventListener('click', () => removeRecord(level, record));
+            return make('li', {}, make('span', { textContent: record.user + (details && ` (${details})`) }), remove);
+        }),
+    );
+}
+
+let answer = () => {};
+function ask(title, names, note) {
+    $('confirm-title').textContent = title;
+    $('confirm-names').textContent = names;
+    $('confirm-note').textContent = note;
+    $('confirm').returnValue = '';
+    $('confirm').showModal();
+    return new Promise((resolve) => (answer = resolve));
+}
+
+/** 최신 목록을 읽어 고친 뒤 저장합니다. change는 { levels, message, text }를 돌려줍니다. */
+function edit(status, change, done = () => {}) {
+    return run(status, async () => {
+        if (isDirty() && change !== changeOrder) {
+            throw new UserError('저장하지 않은 순위 변경이 있습니다. 먼저 [순위 저장]이나 [되돌리기]를 눌러 주세요.');
+        }
+        const old = await github.read();
+        const { levels, message, text } = change(old.levels);
+        const updated = await github.save(old, levels, message);
+        show(levels);
+        done();
+        watch(text, updated);
+    });
+}
+
+function findLevel(levels, path) {
+    const level = levels.find((l) => l.path === path);
+    if (!level) {
+        throw new UserError('이 레벨은 이미 삭제됐습니다. [새로고침]을 눌러 주세요.');
+    }
+    return level;
+}
+
+function changeOrder(levels) {
+    if (paths(levels) !== paths(saved)) {
+        throw new UserError('그사이 리스트가 바뀌었습니다. [새로고침]을 누른 뒤 다시 옮겨 주세요.');
+    }
+    const next = order.map((level) => findLevel(levels, level.path));
+    const notes = next
+        .filter((l) => moved.has(l.path) && levels.indexOf(l) !== next.indexOf(l))
+        .map((l) => `${l.name} ${levels.indexOf(l) + 1}위 → ${next.indexOf(l) + 1}위`);
+    const summary = notes.join(', ') || '여러 레벨';
+    return { levels: next, message: `순위 변경: ${summary}`, text: `순위를 바꿨습니다: ${summary}` };
+}
+
+async function removeRecord({ path, name }, { user }) {
+    if (!(await ask('기록을 삭제할까요?', `${name} - ${user}`, '플레이어 순위의 점수도 함께 빠집니다.'))) {
+        return;
+    }
+    edit('삭제하는 중...', (levels) => {
+        const level = findLevel(levels, path);
+        const records = level.records.filter((r) => r.user !== user);
+        return {
+            levels: levels.map((l) => (l === level ? { ...level, records } : l)),
+            message: `기록 삭제: ${name} - ${user}`,
+            text: `${name}에서 ${user}님의 기록을 삭제했습니다`,
+        };
+    });
 }
 
 async function login(token, remember) {
@@ -114,71 +237,115 @@ $('clear').addEventListener('click', () => {
 });
 
 $('refresh').addEventListener('click', () => {
-    ticket++;
     run('불러오는 중...', async () => {
         show((await github.read()).levels);
         say('최신 순위입니다.');
     });
 });
 
-$('apply').addEventListener('click', () => {
-    ticket++;
-    run('적용하는 중...', async () => {
-        const forms = parseForms($('form').value);
-        const old = await github.read();
-        let levels = old.levels;
-        const notes = [];
-        for (const { placement, level } of forms) {
-            const result = insertLevel(levels, placement, level);
-            levels = result.levels;
-            const name = level.name;
-            notes.push(
-                result.before
-                    ? `${name}: 이미 있던 레벨이라 내용을 고쳤습니다 (${result.before}위 → ${result.rank}위)`
-                    : `${name}: ${result.rank}위에 추가했습니다`,
-            );
-            if (result.rank < placement) {
-                notes.push(`레벨이 모자라 ${placement}위 대신 맨 끝인 ${result.rank}위에 넣었습니다`);
-            }
+for (const name of ['level', 'record']) {
+    $(`tab-${name}`).addEventListener('click', () => {
+        for (const other of ['level', 'record']) {
+            $(`tab-${other}`).setAttribute('aria-selected', String(other === name));
+            $(`view-${other}`).hidden = other !== name;
         }
-        const names = forms.map(({ level }) => level.name).join(', ');
-        const updated = await github.save(old, levels, `레벨 추가: ${names}`);
-        show(levels);
-        $('form').value = TEMPLATE;
-        watch(notes.join('\n'), updated);
     });
+}
+
+$('apply').addEventListener('click', () => {
+    edit(
+        '적용하는 중...',
+        (levels) => {
+            const notes = [];
+            const forms = parseForms($('form').value);
+            for (const { placement, level } of forms) {
+                const result = insertLevel(levels, placement, level);
+                levels = result.levels;
+                notes.push(
+                    result.before
+                        ? `${level.name}: 이미 있던 레벨이라 내용을 고쳤습니다 (${result.before}위 → ${result.rank}위)`
+                        : `${level.name}: ${result.rank}위에 추가했습니다`,
+                );
+                if (result.rank < placement) {
+                    notes.push(`레벨이 모자라 ${placement}위 대신 맨 끝인 ${result.rank}위에 넣었습니다`);
+                }
+            }
+            const names = forms.map(({ level }) => level.name).join(', ');
+            return { levels, message: `레벨 추가: ${names}`, text: notes.join('\n') };
+        },
+        () => ($('form').value = TEMPLATE),
+    );
 });
 
-let chosen = [];
-$('delete').addEventListener('click', () => {
-    chosen = [...document.querySelectorAll('#board input:checked')];
-    if (!chosen.length) {
-        say('삭제할 레벨을 먼저 고르세요.', true);
+$('record-level').addEventListener('change', drawRecords);
+
+$('record-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const path = $('record-level').value;
+    const input = {
+        user: $('record-user').value,
+        link: $('record-link').value,
+        hz: $('record-hz').value,
+        mobile: $('record-mobile').checked,
+    };
+    edit(
+        '등재하는 중...',
+        (levels) => {
+            const old = findLevel(levels, path);
+            const { level, replaced } = addRecord(old, input);
+            const user = input.user.trim();
+            return {
+                levels: levels.map((l) => (l === old ? level : l)),
+                message: `기록 등재: ${level.name} - ${user}`,
+                text: replaced
+                    ? `${level.name}에 있던 ${user}님의 기록을 새 내용으로 바꿨습니다`
+                    : `${level.name}에 ${user}님의 클리어 기록을 등재했습니다`,
+            };
+        },
+        () => {
+            for (const id of ['record-user', 'record-link', 'record-hz']) {
+                $(id).value = '';
+            }
+            $('record-mobile').checked = false;
+        },
+    );
+});
+
+$('save-order').addEventListener('click', () => edit('저장하는 중...', changeOrder));
+$('reset-order').addEventListener('click', () => {
+    order = saved;
+    moved.clear();
+    drawBoard();
+});
+
+$('confirm-yes').addEventListener('click', () => $('confirm').close('yes'));
+$('confirm-no').addEventListener('click', () => $('confirm').close());
+$('confirm').addEventListener('close', () => answer($('confirm').returnValue === 'yes'));
+
+$('delete').addEventListener('click', async () => {
+    const chosen = new Set([...document.querySelectorAll('#board input:checked')].map((box) => box.value));
+    const names = saved.filter((l) => chosen.has(l.path)).map((l) => l.name);
+    if (!names.length) {
+        say('삭제할 레벨을 먼저 체크하세요.', true);
         return;
     }
-    $('confirm-names').textContent = chosen.map((box) => box.dataset.name).join('\n');
-    $('confirm').showModal();
-});
-$('confirm-no').addEventListener('click', () => $('confirm').close());
-$('confirm-yes').addEventListener('click', () => {
-    $('confirm').close();
-    ticket++;
-    const paths = new Set(chosen.map((box) => box.value));
-    run('삭제하는 중...', async () => {
-        const old = await github.read();
-        const gone = old.levels.filter((l) => paths.has(l.path));
+    if (!(await ask('레벨을 삭제할까요?', names.join('\n'), '기록도 함께 삭제됩니다.'))) {
+        return;
+    }
+    edit('삭제하는 중...', (levels) => {
+        const gone = levels.filter((l) => chosen.has(l.path)).map((l) => l.name);
         if (!gone.length) {
             throw new UserError('이미 삭제된 레벨입니다.');
         }
-        const levels = old.levels.filter((l) => !paths.has(l.path));
-        const names = gone.map((l) => l.name).join(', ');
-        const updated = await github.save(old, levels, `레벨 삭제: ${names}`);
-        show(levels);
-        watch(`삭제했습니다: ${names}`, updated);
+        return {
+            levels: levels.filter((l) => !chosen.has(l.path)),
+            message: `레벨 삭제: ${gone.join(', ')}`,
+            text: `삭제했습니다: ${gone.join(', ')}`,
+        };
     });
 });
 
-const saved = sessionStorage.getItem(KEY) ?? localStorage.getItem(KEY);
-if (saved) {
-    run('확인하는 중...', () => login(saved, localStorage.getItem(KEY) !== null));
+const savedKey = sessionStorage.getItem(KEY) ?? localStorage.getItem(KEY);
+if (savedKey) {
+    run('확인하는 중...', () => login(savedKey, localStorage.getItem(KEY) !== null));
 }
