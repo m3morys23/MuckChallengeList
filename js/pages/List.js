@@ -96,9 +96,6 @@ export default {
                     <div class="errors" v-show="errors.length > 0">
                         <p class="error" v-for="error of errors">{{ error }}</p>
                     </div>
-                    <div class="og">
-                        <p class="type-label-md">사이트 레이아웃: <a href="https://tsl.pages.dev/" target="_blank">TheShittyList</a></p>
-                    </div>
                     <template v-if="editors">
                         <h3>운영진</h3>
                         <ol class="editors">
@@ -113,6 +110,7 @@ export default {
                     <div class="rules">
                         <p v-for="rule in config.rules">{{ rule }}</p>
                     </div>
+                    <p class="credit">Template: <a href="https://tsl.pages.dev/" target="_blank">TheShittyList</a></p>
                 </div>
             </div>
         </main>

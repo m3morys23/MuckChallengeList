@@ -196,3 +196,10 @@ header {
 .hz {
     white-space: nowrap;
 }
+
+/* 템플릿 출처 표시 */
+.page-list .meta .credit {
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    opacity: 0.6;
+}
