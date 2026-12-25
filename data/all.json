@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-25T16:32:31.852+00:00",
+    "updated": "2026-12-25T16:45:47.758Z",
     "editors": [
         {
             "role": "owner",
@@ -8,6 +8,23 @@
         }
     ],
     "levels": [
+        {
+            "path": "id_148799001",
+            "password": "",
+            "records": [],
+            "id": 148799001,
+            "name": "Euphoria",
+            "listName": "rxLChe",
+            "author": "rxLChe",
+            "creators": [
+                "rxLChe"
+            ],
+            "verifier": "rxLChe",
+            "verification": "https://www.youtube.com/watch?v=VdOcJS7rXDQ",
+            "fps": "240",
+            "bypass": "CBF",
+            "percentToQualify": 100
+        },
         {
             "id": 1,
             "name": "예시 레벨 1",
