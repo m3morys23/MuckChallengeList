@@ -1,4 +1,4 @@
-# MuckChallengeList.Dev
+# MuckChallengeList
 
 [The Shitty List](https://tsl.pages.dev/) 템플릿으로 만든 지오메트리 대시 챌린지리스트입니다.
 템플릿 사용 조건이므로 사이트 오른쪽의 TheShittyList 표기는 지우지 마세요. (템플릿 제작: Prometheus, Emonadeo)
@@ -41,6 +41,6 @@ python -m http.server 8000
 
 ## 사이트 고치기
 
-공개 주소: https://m3morys23.github.io/MuckChallengeList/
+공개 주소: https://muckchallengelist.pages.dev/
 
-GitHub 저장소에서 파일을 열고 연필 버튼으로 고친 뒤 Commit 하면, 보통 몇 분 안에 사이트에 자동으로 반영됩니다.
+파일을 고친 뒤 `index.html`, `list_icon.png`, `assets`, `css`, `data`, `js`를 zip으로 묶어 Cloudflare의 `muckchallengelist` 프로젝트에서 새 배포(Create deployment)로 올립니다. GitHub에서 고친 내용은 이 주소에 자동으로 반영되지 않습니다.

@@ -1,7 +1,7 @@
 // 사이트 설정은 이 파일만 고치면 됩니다.
 export const config = {
     // 사이트 이름 (왼쪽 위와 브라우저 탭에 표시)
-    name: 'MuckChallengeList.Dev',
+    name: 'MuckChallengeList',
 
     // 링크. 비워 두면('') 버튼이 숨겨집니다.
     submitUrl: '', // 기록 제출용 구글 폼 주소
