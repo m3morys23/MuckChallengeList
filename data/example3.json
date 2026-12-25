@@ -1,0 +1,25 @@
+{
+    "id": 3,
+    "name": "예시 레벨 3",
+    "author": "예시 업로더",
+    "creators": [],
+    "verifier": "예시 베리파이어",
+    "verification": "",
+    "percentToQualify": 100,
+    "password": "",
+    "records": [
+        {
+            "user": "예시 플레이어 B",
+            "link": "",
+            "percent": 100,
+            "hz": 60,
+            "mobile": true
+        },
+        {
+            "user": "예시 플레이어 C",
+            "link": "",
+            "percent": 100,
+            "hz": 144
+        }
+    ]
+}

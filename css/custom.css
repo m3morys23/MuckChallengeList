@@ -1,0 +1,195 @@
+/* 템플릿 위에 덧씌운 디자인. 색은 여기서 바꾸세요. */
+:root {
+    --color-background: #f6f6f2;
+    --color-on-background: #17181c;
+    --color-background-hover: #e6e6de;
+    --color-on-background-hover: #17181c;
+    --color-primary: #ffd02e;
+    --color-on-primary: #17181c;
+    --color-muted: #5c5e66;
+    --color-header: #17181c;
+    --color-on-header: #f6f6f2;
+}
+main.dark,
+header.dark {
+    --color-background: #1d1f24;
+    --color-on-background: #f1f1ec;
+    --color-background-hover: #2c2f36;
+    --color-on-background-hover: #f1f1ec;
+    --color-primary: #ffd02e;
+    --color-on-primary: #17181c;
+    --color-muted: #a9acb6;
+    --color-header: #121317;
+}
+body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+header {
+    background-color: var(--color-header);
+    color: var(--color-on-header);
+}
+.site-name {
+    font-weight: 700;
+    font-size: 1.25rem;
+    white-space: nowrap;
+}
+.nav .nav__tab {
+    white-space: nowrap;
+}
+.nav .nav__tab.router-link-active,
+.nav .nav__tab:hover {
+    border-color: var(--color-primary);
+}
+.nav .nav__actions .nav__cta {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    white-space: nowrap;
+}
+.nav .nav__actions .nav__cta,
+.btn {
+    box-shadow: none;
+}
+:focus-visible {
+    outline: 3px solid #3b82f6;
+    outline-offset: 2px;
+}
+.page-list .level-container .level .video {
+    width: 100%;
+    border: 0;
+}
+.no-video {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-background-hover);
+    color: var(--color-muted);
+}
+.muted {
+    color: var(--color-muted);
+}
+.page-list .meta .rules {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+.page-list .meta .rules p {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+.og a {
+    text-decoration: underline;
+}
+.empty {
+    padding: 2rem;
+}
+.page-roulette .levels .level .video {
+    min-height: 6.75rem;
+}
+.page-roulette .levels .level .actions {
+    background-color: var(--color-background-hover);
+    border-top: 1px solid var(--color-background);
+}
+.page-roulette .levels .level .actions input[type="number"] {
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+    min-width: 0;
+}
+.page-roulette .levels .level .actions input[type="number"]::placeholder {
+    color: var(--color-muted);
+}
+
+@media screen and (max-width: 900px) {
+    body {
+        height: auto;
+        min-height: 100%;
+    }
+    header {
+        height: auto;
+        flex-direction: column;
+        padding: 0.75rem 1rem 0;
+        gap: 0.25rem;
+    }
+    header .logo {
+        align-self: flex-start;
+    }
+    .nav {
+        column-gap: 0.25rem;
+        min-height: 3rem;
+    }
+    .nav .nav__actions .nav__cta {
+        margin-left: 0.25rem;
+        padding: 0.75rem;
+    }
+    main,
+    main.page-list,
+    main.page-roulette {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+    }
+    main > div {
+        overflow-y: visible;
+    }
+    .page-list .list-container {
+        max-height: 45vh;
+        overflow-y: auto;
+        padding: 1rem;
+        border-bottom: 1px solid var(--color-background-hover);
+        flex-shrink: 0;
+    }
+    .page-list .level-container,
+    .page-list .meta-container {
+        padding: 1.5rem 1rem;
+    }
+    .page-list .level-container .level {
+        padding-right: 0;
+    }
+    .page-list .level-container .level .stats {
+        gap: 1rem;
+    }
+    h1 {
+        font-size: 2.25rem;
+        line-height: 1.2;
+        letter-spacing: -1px;
+    }
+    .page-leaderboard {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+    }
+    .page-leaderboard .board-container,
+    .page-leaderboard .player-container {
+        padding: 1rem;
+    }
+    .page-leaderboard .player {
+        padding-right: 0;
+    }
+    .page-roulette .sidebar {
+        padding: 1.5rem 1rem;
+    }
+    .page-roulette .levels-container {
+        padding: 0 1rem;
+        overflow: visible;
+    }
+    .page-roulette .levels .level {
+        grid-template-columns: 8rem 1fr;
+    }
+    .page-roulette .levels .level .actions {
+        flex-wrap: wrap;
+    }
+    .page-roulette .toasts-container {
+        position: fixed;
+        inset: auto 1rem 1rem;
+        margin: 0;
+    }
+}
+
+/* 순위, 점수, 퍼센트가 줄바꿈되지 않게 */
+.rank,
+.total,
+.score,
+.percent,
+.hz {
+    white-space: nowrap;
+}

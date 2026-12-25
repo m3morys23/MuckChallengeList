@@ -1,0 +1,18 @@
+{
+    "id": 4,
+    "name": "예시 레벨 4",
+    "author": "예시 업로더",
+    "creators": [],
+    "verifier": "예시 업로더",
+    "verification": "",
+    "percentToQualify": 100,
+    "password": "",
+    "records": [
+        {
+            "user": "예시 플레이어 C",
+            "link": "",
+            "percent": 100,
+            "hz": 144
+        }
+    ]
+}
