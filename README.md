@@ -1,4 +1,4 @@
-# MuckChallengeList
+# Muck Challenge List
 
 [The Shitty List](https://tsl.pages.dev/) 템플릿으로 만든 지오메트리 대시 챌린지리스트입니다.
 템플릿 사용 조건이므로 사이트 오른쪽의 TheShittyList 표기는 지우지 마세요. (템플릿 제작: Prometheus, Emonadeo)

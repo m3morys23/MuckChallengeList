@@ -283,7 +283,7 @@ def main():
     from tkinter import messagebox, ttk
 
     root = tk.Tk()
-    root.title('MuckChallengeList 레벨 추가')
+    root.title('Muck Challenge List 레벨 추가')
     root.geometry('900x560')
     root.minsize(720, 460)
     root.columnconfigure(0, weight=3)
