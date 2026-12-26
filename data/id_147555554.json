@@ -1,6 +1,13 @@
 {
     "password": "",
-    "records": [],
+    "records": [
+        {
+            "user": "주노",
+            "link": "https://youtu.be/od3PjIz0hbg",
+            "percent": 100,
+            "hz": 240
+        }
+    ],
     "id": 147555554,
     "name": "Psychosis",
     "listName": "RedStaR",

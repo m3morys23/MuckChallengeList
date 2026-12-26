@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-26T10:42:45.360Z",
+    "updated": "2026-12-26T14:26:54.860Z",
     "editors": [
         {
             "role": "owner",
@@ -168,7 +168,6 @@
             "path": "id_147686278"
         },
         {
-            "path": "id_154612278",
             "password": "",
             "records": [],
             "id": 154612278,
@@ -182,11 +181,19 @@
             "verification": "https://www.youtube.com/watch?v=qleI34lH5iM",
             "fps": "240",
             "bypass": "CBF",
-            "percentToQualify": 100
+            "percentToQualify": 100,
+            "path": "id_154612278"
         },
         {
             "password": "",
-            "records": [],
+            "records": [
+                {
+                    "user": "주노",
+                    "link": "https://youtu.be/od3PjIz0hbg",
+                    "percent": 100,
+                    "hz": 240
+                }
+            ],
             "id": 147555554,
             "name": "Psychosis",
             "listName": "RedStaR",
