@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-26T17:10:49.658Z",
+    "updated": "2026-12-26T17:11:06.100Z",
     "editors": [
         {
             "role": "owner",
@@ -26,7 +26,7 @@
             "verifier": "muck",
             "verification": "https://www.youtube.com/watch?v=kiQiH7_IOLs",
             "fps": "240",
-            "bypass": "o",
+            "bypass": "CBF",
             "percentToQualify": 100,
             "path": "id_152681958"
         },
