@@ -1,5 +1,7 @@
 import { GitHub, isLive } from './github.js';
-import { TEMPLATE, UserError, addRecord, insertLevel, moveLevel, parseForms } from './levels.js';
+import {
+    EDIT_TITLES, TEMPLATE, UserError, addRecord, editLevel, insertLevel, levelToForm, moveLevel, parseForms,
+} from './levels.js';
 
 const KEY = 'mcl-admin-key';
 const $ = (id) => document.getElementById(id);
@@ -8,6 +10,7 @@ let ticket = 0;
 let saved = []; // GitHub에 저장된 순서
 let order = []; // 화면에서 바꾸는 중인 순서
 let moved = new Set(); // 직접 옮긴 레벨
+let editing = null; // 수정 화면에 불러온 레벨
 
 const paths = (levels) => levels.map((l) => l.path).join('\n');
 const isDirty = () => paths(saved) !== paths(order);
@@ -57,15 +60,38 @@ function show(levels) {
     saved = levels;
     order = levels;
     moved = new Set();
-    const selected = $('record-level').value;
-    $('record-level').replaceChildren(
-        ...levels.map((level, i) => new Option(`${i + 1}위 ${level.name}`, level.path)),
-    );
-    if (levels.some((l) => l.path === selected)) {
-        $('record-level').value = selected;
+    for (const id of ['record-level', 'edit-level']) {
+        const selected = $(id).value;
+        $(id).replaceChildren(
+            ...levels.map((level, i) => new Option(`${i + 1}위 ${level.name}`, level.path)),
+        );
+        if (levels.some((l) => l.path === selected)) {
+            $(id).value = selected;
+        }
     }
     drawBoard();
     drawRecords();
+    // 고치던 내용이 있으면 지우지 않는다
+    if (!editing || editing.path !== $('edit-level').value || !isEdited()) {
+        fillEdit();
+    }
+}
+
+const editForm = () =>
+    Object.fromEntries(Object.keys(EDIT_TITLES).map((key) => [key, $(`edit-${key}`).value]));
+
+function isEdited() {
+    const before = levelToForm(editing);
+    return Object.entries(editForm()).some(([key, value]) => value !== before[key]);
+}
+
+/** 고른 레벨의 저장된 내용을 수정 화면에 채웁니다. */
+function fillEdit() {
+    editing = saved.find((l) => l.path === $('edit-level').value) ?? null;
+    const form = editing ? levelToForm(editing) : {};
+    for (const key of Object.keys(EDIT_TITLES)) {
+        $(`edit-${key}`).value = form[key] ?? '';
+    }
 }
 
 function make(tag, props, ...children) {
@@ -239,13 +265,15 @@ $('clear').addEventListener('click', () => {
 $('refresh').addEventListener('click', () => {
     run('불러오는 중...', async () => {
         show((await github.read()).levels);
+        fillEdit();
         say('최신 순위입니다.');
     });
 });
 
-for (const name of ['level', 'record']) {
+const TABS = ['level', 'edit', 'record'];
+for (const name of TABS) {
     $(`tab-${name}`).addEventListener('click', () => {
-        for (const other of ['level', 'record']) {
+        for (const other of TABS) {
             $(`tab-${other}`).setAttribute('aria-selected', String(other === name));
             $(`view-${other}`).hidden = other !== name;
         }
@@ -274,6 +302,51 @@ $('apply').addEventListener('click', () => {
             return { levels, message: `레벨 추가: ${names}`, text: notes.join('\n') };
         },
         () => ($('form').value = TEMPLATE),
+    );
+});
+
+$('edit-level').addEventListener('change', fillEdit);
+$('edit-reset').addEventListener('click', fillEdit);
+
+// 순위 표시 이름이 베리파이어와 같았다면 베리파이어를 고칠 때 함께 바꾼다
+let lastVerifier = '';
+$('edit-verifier').addEventListener('focus', () => (lastVerifier = $('edit-verifier').value));
+$('edit-verifier').addEventListener('input', () => {
+    if ($('edit-listName').value === lastVerifier) {
+        $('edit-listName').value = $('edit-verifier').value;
+    }
+    lastVerifier = $('edit-verifier').value;
+});
+
+$('edit-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!editing) {
+        say('고칠 레벨이 없습니다.', true);
+        return;
+    }
+    const opened = editing;
+    const input = editForm();
+    let path = opened.path;
+    edit(
+        '수정하는 중...',
+        (levels) => {
+            const old = findLevel(levels, opened.path);
+            if (JSON.stringify(levelToForm(old)) !== JSON.stringify(levelToForm(opened))) {
+                throw new UserError('그사이 이 레벨의 내용이 바뀌었습니다. [새로고침]을 누른 뒤 다시 고쳐 주세요.');
+            }
+            const result = editLevel(levels, old, input);
+            path = result.level.path;
+            const lines = result.changes.map((c) => `${c.title}: ${c.before || '(없음)'} → ${c.after || '(없음)'}`);
+            return {
+                levels: result.levels,
+                message: `레벨 수정: ${result.level.name} (${result.changes.map((c) => c.title).join(', ')})`,
+                text: `${result.level.name}의 정보를 고쳤습니다\n${lines.join('\n')}`,
+            };
+        },
+        () => {
+            $('edit-level').value = path;
+            fillEdit();
+        },
     );
 });
 

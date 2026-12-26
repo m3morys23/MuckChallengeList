@@ -56,45 +56,46 @@ export function parseForms(text) {
     return forms.map(checkForm);
 }
 
-function checkForm(form) {
-    const label = form.name || '(이름 없음)';
-    const need = (key, title) => {
-        if (!form[key]) {
-            throw new UserError(`${label}: ${title} 칸을 채워 주세요.`);
-        }
-        return form[key];
-    };
-
-    const name = need('name', 'level name');
-    const verifier = need('verifier', 'verifier');
-    const id = need('id', 'ID').replace(/[\s,]/g, '');
-    if (!/^[0-9]{1,15}$/.test(id)) {
-        throw new UserError(`${label}: ID는 숫자만 적어 주세요.`);
+function need(form, key, title) {
+    if (!form[key]) {
+        throw new UserError(`${form.name || '(이름 없음)'}: ${title} 칸을 채워 주세요.`);
     }
-    const placement = Number(need('placement', 'placement').match(/^#?\s*([0-9]+)\s*위?$/)?.[1]);
+    return form[key];
+}
+
+function checkForm(form) {
+    const level = checkLevel(form);
+    const placement = Number(need(form, 'placement', 'placement').match(/^#?\s*([0-9]+)\s*위?$/)?.[1]);
     if (!(placement >= 1)) {
-        throw new UserError(`${label}: placement는 1, 2, 3 같은 숫자로 적어 주세요.`);
+        throw new UserError(`${level.name}: placement는 1, 2, 3 같은 숫자로 적어 주세요.`);
+    }
+    return { placement, level: { ...level, percentToQualify: 100 } };
+}
+
+/** 적은 내용을 확인하고 저장할 모양으로 바꿉니다. titles는 오류에 보여 줄 칸 이름입니다. */
+function checkLevel(form, titles = { name: 'level name', verifier: 'verifier', creator: 'creator', publisher: 'publisher' }) {
+    const name = need(form, 'name', titles.name);
+    const verifier = need(form, 'verifier', titles.verifier);
+    const id = need(form, 'id', 'ID').replace(/[\s,]/g, '');
+    if (!/^[0-9]{1,15}$/.test(id)) {
+        throw new UserError(`${name}: ID는 숫자만 적어 주세요.`);
     }
     const creators = (form.creator || '').split(',').map((c) => c.trim()).filter(Boolean);
     const publisher = form.publisher || creators[0];
     if (!publisher) {
-        throw new UserError(`${label}: creator나 publisher 중 하나는 채워 주세요.`);
+        throw new UserError(`${name}: ${titles.creator}, ${titles.publisher} 중 하나는 채워 주세요.`);
     }
 
     return {
-        placement,
-        level: {
-            id: Number(id),
-            name,
-            listName: form.listName || verifier, // 플레이어 순위에 표시할 이름
-            author: publisher,
-            creators: creators.length ? creators : [publisher],
-            verifier,
-            verification: youtubeUrl(form.video || '', label),
-            fps: form.fps || '',
-            bypass: form.bypass || '',
-            percentToQualify: 100,
-        },
+        id: Number(id),
+        name,
+        listName: form.listName || verifier, // 플레이어 순위에 표시할 이름
+        author: publisher,
+        creators: creators.length ? creators : [publisher],
+        verifier,
+        verification: youtubeUrl(form.video || '', name),
+        fps: form.fps || '',
+        bypass: form.bypass || '',
     };
 }
 
@@ -133,6 +134,63 @@ export function insertLevel(levels, placement, level) {
         ...level,
     });
     return { levels: next, rank: index + 1, before: old ? oldIndex + 1 : null };
+}
+
+/** 레벨 수정 화면의 칸 이름 */
+export const EDIT_TITLES = {
+    name: '레벨 이름',
+    creator: '제작자',
+    publisher: '퍼블리셔',
+    verifier: '베리파이어',
+    listName: '순위 표시 이름',
+    id: 'ID',
+    video: '영상',
+    fps: 'FPS',
+    bypass: 'Bypass / CBF',
+    password: '비밀번호',
+};
+
+/** 저장된 레벨을 수정 화면에 보여 줄 글자로 바꿉니다. */
+export function levelToForm(level) {
+    return {
+        name: level.name,
+        creator: (level.creators.length ? level.creators : [level.author]).join(', '),
+        publisher: level.author,
+        verifier: level.verifier,
+        listName: level.listName || level.verifier,
+        id: String(level.id),
+        video: level.verification ?? '',
+        fps: String(level.fps ?? ''),
+        bypass: String(level.bypass ?? ''),
+        password: String(level.password ?? ''),
+    };
+}
+
+/** 레벨 정보를 고칩니다. 순위와 기록은 그대로 둡니다. */
+export function editLevel(levels, old, input) {
+    const form = Object.fromEntries(Object.entries(input).map(([key, value]) => [key, value.trim()]));
+    const level = { ...old, ...checkLevel(form, EDIT_TITLES), password: form.password };
+    if (level.id !== old.id) {
+        const same = levels.find((l) => l !== old && l.id === level.id);
+        if (same) {
+            throw new UserError(`ID ${level.id}는 이미 ${same.name}에서 쓰고 있습니다.`);
+        }
+        level.path = `id_${level.id}`; // 파일 이름도 ID를 따라간다
+    }
+    const renamed = !sameName(level.listName, old.listName || old.verifier);
+    const record = level.records.find((r) => sameName(r.user, level.listName));
+    if (renamed && record) {
+        throw new UserError(`${record.user}님은 이 레벨에 클리어 기록이 있어 점수가 두 번 들어갑니다. [기록 등재]에서 그 기록을 먼저 삭제해 주세요.`);
+    }
+    const before = levelToForm(old);
+    const after = levelToForm(level);
+    const changes = Object.keys(EDIT_TITLES)
+        .filter((key) => before[key] !== after[key])
+        .map((key) => ({ title: EDIT_TITLES[key], before: before[key], after: after[key] }));
+    if (!changes.length) {
+        throw new UserError('바뀐 내용이 없습니다.');
+    }
+    return { levels: levels.map((l) => (l === old ? level : l)), level, changes };
 }
 
 /** from번째 레벨을 to번째로 옮깁니다. (0부터 셈) */

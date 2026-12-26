@@ -35,6 +35,7 @@
             <section>
                 <div class="tabs" role="tablist">
                     <button id="tab-level" role="tab" aria-controls="view-level" aria-selected="true">레벨 추가</button>
+                    <button id="tab-edit" role="tab" aria-controls="view-edit" aria-selected="false">레벨 수정</button>
                     <button id="tab-record" role="tab" aria-controls="view-record" aria-selected="false">기록 등재</button>
                 </div>
 
@@ -45,6 +46,61 @@
                         <button id="apply">사이트에 적용</button>
                         <button id="clear" class="plain">양식 비우기</button>
                     </div>
+                </div>
+
+                <div id="view-edit" role="tabpanel" aria-labelledby="tab-edit" hidden>
+                    <form id="edit-form" class="fields">
+                        <label for="edit-level">고칠 레벨</label>
+                        <select id="edit-level"></select>
+                        <label for="edit-name">레벨 이름</label>
+                        <input id="edit-name" type="text" autocomplete="off" spellcheck="false" />
+                        <div class="pair">
+                            <div>
+                                <label for="edit-creator">제작자 (여러 명이면 쉼표로)</label>
+                                <input id="edit-creator" type="text" autocomplete="off" spellcheck="false" />
+                            </div>
+                            <div>
+                                <label for="edit-publisher">퍼블리셔</label>
+                                <input id="edit-publisher" type="text" autocomplete="off" spellcheck="false" />
+                            </div>
+                        </div>
+                        <div class="pair">
+                            <div>
+                                <label for="edit-verifier">베리파이어</label>
+                                <input id="edit-verifier" type="text" autocomplete="off" spellcheck="false" />
+                            </div>
+                            <div>
+                                <label for="edit-listName">순위에 표시할 이름</label>
+                                <input id="edit-listName" type="text" autocomplete="off" spellcheck="false" />
+                            </div>
+                        </div>
+                        <div class="pair">
+                            <div>
+                                <label for="edit-fps">FPS</label>
+                                <input id="edit-fps" type="text" autocomplete="off" spellcheck="false" />
+                            </div>
+                            <div>
+                                <label for="edit-bypass">Bypass / CBF</label>
+                                <input id="edit-bypass" type="text" autocomplete="off" spellcheck="false" />
+                            </div>
+                        </div>
+                        <div class="pair">
+                            <div>
+                                <label for="edit-id">레벨 ID</label>
+                                <input id="edit-id" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" />
+                            </div>
+                            <div>
+                                <label for="edit-password">레벨 비밀번호 (없으면 비우기)</label>
+                                <input id="edit-password" type="text" autocomplete="off" spellcheck="false" />
+                            </div>
+                        </div>
+                        <label for="edit-video">유튜브 영상 주소</label>
+                        <input id="edit-video" type="text" inputmode="url" autocomplete="off" spellcheck="false" />
+                        <div class="row">
+                            <button>수정 저장</button>
+                            <button id="edit-reset" type="button" class="plain">되돌리기</button>
+                        </div>
+                    </form>
                 </div>
 
                 <div id="view-record" role="tabpanel" aria-labelledby="tab-record" hidden>
