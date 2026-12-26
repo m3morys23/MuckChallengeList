@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,25 +25,33 @@
         <script src="https://unpkg.com/vue-router@4.0.14/dist/vue-router.global.prod.js"></script>
         <script type="module" src="js/main.js"></script>
     </head>
-    <body id="app">
+    <body id="app" v-cloak>
         <header :class="{ dark: store.dark }">
             <div class="logo">
                 <p class="site-name" v-text="config.name"></p>
             </div>
             <nav class="nav">
                 <router-link class="nav__tab" to="/">
-                    <span class="type-label-lg">리스트</span>
+                    <span class="type-label-lg">{{ $t('nav.list') }}</span>
                 </router-link>
                 <router-link class="nav__tab" to="/leaderboard">
-                    <span class="type-label-lg">플레이어 순위</span>
+                    <span class="type-label-lg">{{ $t('nav.leaderboard') }}</span>
                 </router-link>
                 <router-link class="nav__tab" to="/roulette">
-                    <span class="type-label-lg">룰렛</span>
+                    <span class="type-label-lg">{{ $t('nav.roulette') }}</span>
                 </router-link>
                 <div class="nav__actions">
+                    <select
+                        class="nav__lang type-label-md"
+                        :aria-label="$t('nav.language')"
+                        :value="i18n.lang"
+                        @change="i18n.setLang($event.target.value)"
+                    >
+                        <option v-for="(name, code) in languages" :value="code" :lang="code">{{ name }}</option>
+                    </select>
                     <button
                         class="nav__icon"
-                        :aria-label="store.dark ? '밝은 화면으로 전환' : '어두운 화면으로 전환'"
+                        :aria-label="$t(store.dark ? 'nav.toLight' : 'nav.toDark')"
                         @click.prevent="store.toggleDark()"
                     >
                         <img
@@ -57,14 +65,14 @@
                         :href="config.discordUrl"
                         target="_blank"
                     >
-                        <img src="assets/discord.svg" alt="디스코드" />
+                        <img src="assets/discord.svg" :alt="$t('nav.discord')" />
                     </a>
                     <a
                         v-if="config.submitUrl"
                         class="nav__cta type-label-lg"
                         :href="config.submitUrl"
                         target="_blank"
-                        >기록 제출</a
+                        >{{ $t('nav.submit') }}</a
                     >
                 </div>
             </nav>

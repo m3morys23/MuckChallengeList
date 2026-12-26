@@ -203,3 +203,43 @@ header {
     font-size: 0.75rem;
     opacity: 0.6;
 }
+
+/* 언어 선택 */
+[v-cloak] {
+    display: none;
+}
+.nav .nav__actions .nav__lang {
+    height: 2.5rem;
+    margin-right: 0.25rem;
+    padding: 0 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 0.5rem;
+    background-color: transparent;
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
+}
+.nav .nav__actions .nav__lang:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+.nav .nav__actions .nav__lang option {
+    background-color: var(--color-header);
+    color: var(--color-on-header);
+}
+
+@media screen and (max-width: 900px) {
+    header {
+        position: relative;
+    }
+    .nav {
+        flex-wrap: wrap;
+    }
+    /* 휴대폰에서는 사이트 이름 오른쪽에 표시 */
+    .nav .nav__actions .nav__lang {
+        position: absolute;
+        top: 0.5rem;
+        right: 1rem;
+        height: 2.25rem;
+        margin: 0;
+    }
+}

@@ -2,6 +2,7 @@ import { store } from "../main.js";
 import { embed } from "../util.js";
 import { score } from "../score.js";
 import { config } from "../config.js";
+import { i18n } from "../i18n.js";
 import { fetchEditors, fetchList } from "../content.js";
 
 import Spinner from "../components/Spinner.js";
@@ -27,11 +28,11 @@ export default {
                     <tr v-for="([level, err], i) in list">
                         <td class="rank">
                             <p v-if="i + 1 <= config.listSize" class="type-label-lg">#{{ i + 1 }}</p>
-                            <p v-else class="type-label-lg">레거시</p>
+                            <p v-else class="type-label-lg">{{ $t('list.legacy') }}</p>
                         </td>
                         <td class="level" :class="{ 'active': selected == i, 'error': !level }">
                             <button @click="select(i)">
-                                <span class="type-label-lg">{{ level?.name || \`오류 (\${err}.json)\` }}</span>
+                                <span class="type-label-lg">{{ level?.name || $t('list.levelError', { file: err }) }}</span>
                             </button>
                         </td>
                     </tr>
@@ -41,11 +42,11 @@ export default {
                 <div class="level" v-if="level">
                     <h1>{{ level.name }}</h1>
                     <LevelAuthors :author="level.author" :creators="level.creators" :verifier="level.verifier"></LevelAuthors>
-                    <iframe v-if="video" class="video" id="videoframe" :src="video" :title="level.name + ' 영상'" allowfullscreen></iframe>
-                    <div v-else class="video no-video"><p>아직 등록된 영상이 없습니다</p></div>
+                    <iframe v-if="video" class="video" id="videoframe" :src="video" :title="$t('list.video', { name: level.name })" allowfullscreen></iframe>
+                    <div v-else class="video no-video"><p>{{ $t('list.noVideo') }}</p></div>
                     <ul class="stats">
                         <li>
-                            <div class="type-title-sm">클리어 점수</div>
+                            <div class="type-title-sm">{{ $t('list.points') }}</div>
                             <p>{{ score(selected + 1, 100, level.percentToQualify) }}</p>
                         </li>
                         <li>
@@ -61,15 +62,15 @@ export default {
                             <p>{{ level.bypass }}</p>
                         </li>
                         <li v-if="level.password">
-                            <div class="type-title-sm">비밀번호</div>
+                            <div class="type-title-sm">{{ $t('list.password') }}</div>
                             <p>{{ level.password }}</p>
                         </li>
                     </ul>
-                    <h2>기록</h2>
-                    <p v-if="selected + 1 > config.listSize">레거시 레벨이라 새 기록을 받지 않습니다.</p>
-                    <p v-else-if="level.percentToQualify >= 100">완주(100%) 기록만 인정합니다.</p>
-                    <p v-else><strong>{{ level.percentToQualify }}%</strong> 이상부터 인정합니다.</p>
-                    <p v-if="level.records.length === 0" class="muted">아직 기록이 없습니다.</p>
+                    <h2>{{ $t('list.records') }}</h2>
+                    <p v-if="selected + 1 > config.listSize">{{ $t('list.legacyNote') }}</p>
+                    <p v-else-if="level.percentToQualify >= 100">{{ $t('list.fullOnly') }}</p>
+                    <p v-else>{{ $t('list.minimum', { percent: level.percentToQualify }) }}</p>
+                    <p v-if="level.records.length === 0" class="muted">{{ $t('list.noRecords') }}</p>
                     <table class="records">
                         <tr v-for="record in level.records" class="record">
                             <td class="percent">
@@ -79,7 +80,7 @@ export default {
                                 <a :href="record.link || null" target="_blank" class="type-label-lg">{{ record.user }}</a>
                             </td>
                             <td class="mobile">
-                                <img v-if="record.mobile" :src="\`assets/phone-landscape\${store.dark ? '-dark' : ''}.svg\`" alt="모바일">
+                                <img v-if="record.mobile" :src="\`assets/phone-landscape\${store.dark ? '-dark' : ''}.svg\`" :alt="$t('list.mobile')">
                             </td>
                             <td class="hz">
                                 <p v-if="record.hz">{{ record.hz }}Hz</p>
@@ -88,16 +89,16 @@ export default {
                     </table>
                 </div>
                 <div v-else class="level" style="height: 100%; justify-content: center; align-items: center;">
-                    <p>표시할 레벨이 없습니다.</p>
+                    <p>{{ $t('list.noLevels') }}</p>
                 </div>
             </div>
             <div class="meta-container">
                 <div class="meta">
                     <div class="errors" v-show="errors.length > 0">
-                        <p class="error" v-for="error of errors">{{ error }}</p>
+                        <p class="error" v-for="error of errors">{{ $t(...error) }}</p>
                     </div>
                     <template v-if="editors">
-                        <h3>운영진</h3>
+                        <h3>{{ $t('list.editors') }}</h3>
                         <ol class="editors">
                             <li v-for="editor in editors">
                                 <img :src="\`assets/\${roleIconMap[editor.role]}\${store.dark ? '-dark' : ''}.svg\`" :alt="editor.role">
@@ -106,9 +107,9 @@ export default {
                             </li>
                         </ol>
                     </template>
-                    <h3>기록 제출 규칙</h3>
+                    <h3>{{ $t('list.rules') }}</h3>
                     <div class="rules">
-                        <p v-for="rule in config.rules">{{ rule }}</p>
+                        <p v-for="rule in config.rules[i18n.lang]">{{ rule }}</p>
                     </div>
                     <p class="credit">Template: <a href="https://tsl.pages.dev/" target="_blank">TheShittyList</a></p>
                 </div>
@@ -123,7 +124,8 @@ export default {
         errors: [],
         roleIconMap,
         store,
-        config
+        config,
+        i18n,
     }),
     computed: {
         level() {
@@ -142,18 +144,18 @@ export default {
         // Error handling
         if (!this.list) {
             this.errors = [
-                "리스트를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.",
+                ["list.loadFailed"],
             ];
         } else {
             this.errors.push(
                 ...this.list
                     .filter(([_, err]) => err)
                     .map(([_, err]) => {
-                        return `레벨을 불러오지 못했습니다. (${err}.json)`;
+                        return ["list.levelLoadFailed", { file: err }];
                     })
             );
             if (!this.editors) {
-                this.errors.push("운영진 목록을 불러오지 못했습니다.");
+                this.errors.push(["list.editorsFailed"]);
             }
         }
 

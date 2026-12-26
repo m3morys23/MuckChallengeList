@@ -1,5 +1,6 @@
 import routes from './routes.js';
 import { config } from './config.js';
+import { i18n, languages, t } from './i18n.js';
 
 export const store = Vue.reactive({
     dark: JSON.parse(localStorage.getItem('dark')) || false,
@@ -10,7 +11,7 @@ export const store = Vue.reactive({
 });
 
 const app = Vue.createApp({
-    data: () => ({ store, config }),
+    data: () => ({ store, config, i18n, languages }),
 });
 const router = VueRouter.createRouter({
     history: VueRouter.createWebHashHistory(),
@@ -19,6 +20,7 @@ const router = VueRouter.createRouter({
 
 document.title = config.name;
 
+app.config.globalProperties.$t = t;
 app.use(router);
 
 app.mount('#app');

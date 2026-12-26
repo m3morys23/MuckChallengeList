@@ -25,7 +25,7 @@ https://muckchallengelist.pages.dev/admin/ 에서 관리자 키로 들어갑니�
 
 ## 디자인과 설정
 
-이름, 규칙, 점수는 `js/config.js`, 색은 `css/custom.css`에서 바꿉니다.
+이름, 규칙, 점수는 `js/config.js`, 색은 `css/custom.css`, 화면에 나오는 문구(영어·한국어)는 `js/i18n.js`에서 바꿉니다. 처음 방문하면 영어로 보이고, 오른쪽 위에서 언어를 고를 수 있습니다.
 
 ## 내 컴퓨터에서 보기
 

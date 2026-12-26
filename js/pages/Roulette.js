@@ -2,6 +2,7 @@ import { fetchList } from '../content.js';
 import { getThumbnailFromId, getYoutubeIdFromUrl, shuffle } from '../util.js';
 
 import { config } from '../config.js';
+import { t } from '../i18n.js';
 import Spinner from '../components/Spinner.js';
 import Btn from '../components/Btn.js';
 
@@ -14,19 +15,19 @@ export default {
         <main v-else class="page-roulette">
             <div class="sidebar">
                 <p class="type-label-md muted">
-                    레벨이 무작위로 나옵니다. 매번 직전보다 1% 이상 더 가면 다음 레벨로 넘어갑니다. 원작: <a href="https://matcool.github.io/extreme-demon-roulette/" target="_blank">matcool</a>의 Extreme Demon Roulette
+                    {{ $t('roulette.about') }} <a href="https://matcool.github.io/extreme-demon-roulette/" target="_blank">{{ $t('roulette.aboutLink') }}</a>{{ $t('roulette.aboutEnd') }}
                 </p>
                 <form class="options">
-                    <Btn @click.native.prevent="onStart">{{ levels.length === 0 ? '시작' : '다시 시작'}}</Btn>
+                    <Btn @click.native.prevent="onStart">{{ $t(levels.length === 0 ? 'roulette.start' : 'roulette.restart') }}</Btn>
                 </form>
                 <p class="type-label-md muted">
-                    진행 상황은 이 브라우저에 자동 저장됩니다.
+                    {{ $t('roulette.autosave') }}
                 </p>
                 <form class="save">
-                    <p>파일로 저장·불러오기</p>
+                    <p>{{ $t('roulette.file') }}</p>
                     <div class="btns">
-                        <Btn @click.native.prevent="onImport">불러오기</Btn>
-                        <Btn :disabled="!isActive" @click.native.prevent="onExport">내보내기</Btn>
+                        <Btn @click.native.prevent="onImport">{{ $t('roulette.import') }}</Btn>
+                        <Btn :disabled="!isActive" @click.native.prevent="onExport">{{ $t('roulette.export') }}</Btn>
                     </div>
                 </form>
             </div>
@@ -56,16 +57,16 @@ export default {
                             </div>
                             <form class="actions" v-if="!givenUp">
                                 <input type="number" v-model="percentage" :placeholder="placeholder" :min="currentPercentage + 1" max=100>
-                                <Btn @click.native.prevent="onDone">완료</Btn>
-                                <Btn @click.native.prevent="onGiveUp" style="background-color: #c2185b; color: white;">포기</Btn>
+                                <Btn @click.native.prevent="onDone">{{ $t('roulette.done') }}</Btn>
+                                <Btn @click.native.prevent="onGiveUp" style="background-color: #c2185b; color: white;">{{ $t('roulette.giveUp') }}</Btn>
                             </form>
                         </div>
                         <!-- Results -->
                         <div v-if="givenUp || hasCompleted" class="results">
-                            <h1>결과</h1>
-                            <p>통과한 레벨: {{ progression.length }}개</p>
-                            <p>최고 퍼센트: {{ currentPercentage }}%</p>
-                            <Btn v-if="currentPercentage < 99 && !hasCompleted" @click.native.prevent="showRemaining = true">남은 레벨 보기</Btn>
+                            <h1>{{ $t('roulette.results') }}</h1>
+                            <p>{{ $t('roulette.passed', { count: progression.length }) }}</p>
+                            <p>{{ $t('roulette.highest', { percent: currentPercentage }) }}</p>
+                            <Btn v-if="currentPercentage < 99 && !hasCompleted" @click.native.prevent="showRemaining = true">{{ $t('roulette.showRemaining') }}</Btn>
                         </div>
                         <!-- Remaining Levels -->
                         <template v-if="givenUp && showRemaining">
@@ -128,7 +129,7 @@ export default {
             return this.progression[this.progression.length - 1] || 0;
         },
         placeholder() {
-            return `${this.currentPercentage + 1}% 이상`;
+            return t('roulette.atLeast', { percent: this.currentPercentage + 1 });
         },
         hasCompleted() {
             return (
@@ -150,7 +151,7 @@ export default {
         getYoutubeIdFromUrl,
         async onStart() {
             if (this.isActive) {
-                this.showToast('새로 시작하려면 먼저 포기를 눌러 주세요.');
+                this.showToast(t('roulette.giveUpFirst'));
                 return;
             }
 
@@ -161,7 +162,7 @@ export default {
             if (!fullList || fullList.some(([_, err]) => err)) {
                 this.loading = false;
                 this.showToast(
-                    '리스트에 오류가 있어 룰렛을 시작할 수 없습니다.',
+                    t('roulette.listError'),
                 );
                 return;
             }
@@ -201,7 +202,7 @@ export default {
                 this.percentage <= this.currentPercentage ||
                 this.percentage > 100
             ) {
-                this.showToast('퍼센트를 다시 확인해 주세요.');
+                this.showToast(t('roulette.badPercent'));
                 return;
             }
 
@@ -219,7 +220,7 @@ export default {
         onImport() {
             if (
                 this.isActive &&
-                !window.confirm('진행 중인 룰렛을 덮어씁니다. 계속할까요?')
+                !window.confirm(t('roulette.overwrite'))
             ) {
                 return;
             }
@@ -232,7 +233,7 @@ export default {
             const file = this.fileInput.files[0];
 
             if (file.type !== 'application/json') {
-                this.showToast('룰렛 파일이 아닙니다.');
+                this.showToast(t('roulette.badFile'));
                 return;
             }
 
@@ -240,7 +241,7 @@ export default {
                 const roulette = JSON.parse(await file.text());
 
                 if (!roulette.levels || !roulette.progression) {
-                    this.showToast('룰렛 파일이 아닙니다.');
+                    this.showToast(t('roulette.badFile'));
                     return;
                 }
 
@@ -251,7 +252,7 @@ export default {
                 this.showRemaining = false;
                 this.percentage = undefined;
             } catch {
-                this.showToast('룰렛 파일이 아닙니다.');
+                this.showToast(t('roulette.badFile'));
                 return;
             }
         },
