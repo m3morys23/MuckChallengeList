@@ -18,7 +18,7 @@
             "records": [],
             "id": 152681958,
             "name": "ULTIMATUM",
-            "listName": "ULTIMATUM",
+            "listName": "muck",
             "author": "muck",
             "creators": [
                 "muck"
@@ -69,13 +69,13 @@
             "records": [],
             "id": 119380257,
             "name": "Just Think",
-            "listName": "Hayoon",
+            "listName": "HayooN",
             "author": "rxLChe",
             "creators": [
                 "rxLChe",
                 "Axination"
             ],
-            "verifier": "Hayoon",
+            "verifier": "HayooN",
             "verification": "https://www.youtube.com/watch?v=5W22IeHZq38",
             "fps": "240",
             "bypass": "CBF",
