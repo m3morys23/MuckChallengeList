@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-26T05:31:29.191Z",
+    "updated": "2026-12-26T07:48:53.673Z",
     "editors": [
         {
             "role": "owner",
@@ -13,6 +13,23 @@
         }
     ],
     "levels": [
+        {
+            "path": "id_152681958",
+            "password": "",
+            "records": [],
+            "id": 152681958,
+            "name": "ULTIMATUM",
+            "listName": "ULTIMATUM",
+            "author": "muck",
+            "creators": [
+                "muck"
+            ],
+            "verifier": "muck",
+            "verification": "https://www.youtube.com/watch?v=kiQiH7_IOLs",
+            "fps": "240",
+            "bypass": "o",
+            "percentToQualify": 100
+        },
         {
             "password": "",
             "records": [],
