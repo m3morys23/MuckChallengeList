@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-25T18:48:28.702Z",
+    "updated": "2026-12-26T05:31:29.191Z",
     "editors": [
         {
             "role": "owner",
@@ -48,7 +48,6 @@
             "path": "id_148799001"
         },
         {
-            "path": "id_119380257",
             "password": "",
             "records": [],
             "id": 119380257,
@@ -63,24 +62,8 @@
             "verification": "https://www.youtube.com/watch?v=5W22IeHZq38",
             "fps": "240",
             "bypass": "CBF",
-            "percentToQualify": 100
-        },
-        {
-            "password": "",
-            "records": [],
-            "id": 149108198,
-            "name": "Stereo Madness",
-            "listName": "RedStaR",
-            "author": "RedStaR",
-            "creators": [
-                "RedStaR"
-            ],
-            "verifier": "RedStaR",
-            "verification": "https://www.youtube.com/watch?v=oEe2p6CRaLM",
-            "fps": "240",
-            "bypass": "CBF",
             "percentToQualify": 100,
-            "path": "id_149108198"
+            "path": "id_119380257"
         },
         {
             "password": "",
