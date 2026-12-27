@@ -29,6 +29,13 @@ https://muckchallengelist.pages.dev/admin/ 에서 관리자 키로 들어갑니�
 
 리스트 목록은 `js/config.js`의 `lists`에 있습니다. 첫 번째 리스트는 `data`, Spam Challenge List는 `data/spam`에 저장됩니다. 새 리스트는 `lists`에 한 줄을 더하고, 그 폴더에 `_list.json`(`[]`)과 `all.json`(`{"levels": []}`)을 만들면 됩니다. 컴퓨터 프로그램은 Muck Challenge List만 고칩니다.
 
+## 디스코드 순위 알림
+
+레벨 추가, 삭제, 순위 변경으로 순위가 바뀌면 디스코드 채널에 글이 올라갑니다. GitHub Actions(`.github/workflows/discord.yml`)가 `tools/discord_notify.py`를 실행하므로 컴퓨터를 켜 둘 필요가 없습니다.
+
+- 채널의 웹후크 주소는 저장소의 Settings → Secrets and variables → Actions에 `DISCORD_WEBHOOK`이라는 이름으로 넣습니다. 이 주소를 아는 사람은 누구나 채널에 글을 쓸 수 있으니 파일이나 채팅에 적지 마세요.
+- Actions 탭의 Discord에서 `Run workflow`를 누르면 연결 확인 메시지를 보냅니다.
+
 ## 디자인과 설정
 
 이름, 규칙, 점수는 `js/config.js`, 색은 `css/custom.css`, 화면에 나오는 문구(영어·한국어)는 `js/i18n.js`에서 바꿉니다. 처음 방문하면 영어로 보이고, 오른쪽 위에서 언어를 고를 수 있습니다.
