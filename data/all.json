@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-27T12:11:47.361Z",
+    "updated": "2026-12-27T12:17:08.493Z",
     "editors": [
         {
             "role": "owner",
@@ -125,7 +125,14 @@
         },
         {
             "password": "",
-            "records": [],
+            "records": [
+                {
+                    "user": "HayooN",
+                    "link": "https://www.youtube.com/watch?v=PhXdu8WYRW8",
+                    "percent": 100,
+                    "hz": 720
+                }
+            ],
             "id": 149757112,
             "name": "Unnamed wave",
             "listName": "muck",
