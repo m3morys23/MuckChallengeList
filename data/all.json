@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-27T13:57:45.144Z",
+    "updated": "2026-12-27T13:58:15.802Z",
     "editors": [
         {
             "role": "owner",
@@ -275,7 +275,14 @@
         },
         {
             "password": "",
-            "records": [],
+            "records": [
+                {
+                    "user": "muck",
+                    "link": "https://www.youtube.com/watch?v=995pyrpxGWc",
+                    "percent": 100,
+                    "hz": 240
+                }
+            ],
             "id": 154612278,
             "name": "Marxs Demise",
             "listName": "RedStaR",
