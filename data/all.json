@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-27T13:30:40.102Z",
+    "updated": "2026-12-27T13:44:32.850Z",
     "editors": [
         {
             "role": "owner",
@@ -131,7 +131,6 @@
             "path": "id_149757112"
         },
         {
-            "path": "id_148056655",
             "password": "",
             "records": [],
             "id": 148056655,
@@ -145,7 +144,8 @@
             "verification": "https://www.youtube.com/watch?v=R9S0kIGBLQA",
             "fps": "240",
             "bypass": "O",
-            "percentToQualify": 100
+            "percentToQualify": 100,
+            "path": "id_148056655"
         },
         {
             "password": "",
@@ -180,6 +180,23 @@
             "bypass": "X",
             "percentToQualify": 100,
             "path": "id_154664469"
+        },
+        {
+            "path": "id_143776243",
+            "password": "",
+            "records": [],
+            "id": 143776243,
+            "name": "TERMINA",
+            "listName": "QjfQ",
+            "author": "QjfQ",
+            "creators": [
+                "QjfQ"
+            ],
+            "verifier": "QjfQ",
+            "verification": "https://www.youtube.com/watch?v=ep2EMy3Wy1E",
+            "fps": "480",
+            "bypass": "O",
+            "percentToQualify": 100
         },
         {
             "password": "",
