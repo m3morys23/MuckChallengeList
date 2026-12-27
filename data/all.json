@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-27T13:58:15.802Z",
+    "updated": "2026-12-27T13:58:25.944Z",
     "editors": [
         {
             "role": "owner",
@@ -303,6 +303,12 @@
                 {
                     "user": "주노",
                     "link": "https://youtu.be/od3PjIz0hbg",
+                    "percent": 100,
+                    "hz": 240
+                },
+                {
+                    "user": "muck",
+                    "link": "https://www.youtube.com/watch?v=bL4gVIUti10",
                     "percent": 100,
                     "hz": 240
                 }
