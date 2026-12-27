@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-27T16:02:29.836Z",
+    "updated": "2026-12-27T16:02:58.884Z",
     "levels": [
         {
             "password": "",
@@ -51,6 +51,23 @@
             "bypass": "X",
             "percentToQualify": 100,
             "path": "id_154040180"
+        },
+        {
+            "path": "id_152043704",
+            "password": "",
+            "records": [],
+            "id": 152043704,
+            "name": "beforemath",
+            "listName": "KURuA",
+            "author": "redstar",
+            "creators": [
+                "redstar"
+            ],
+            "verifier": "KURuA",
+            "verification": "https://www.youtube.com/watch?v=tUX20b-2NCs",
+            "fps": "60",
+            "bypass": "no cbf",
+            "percentToQualify": 100
         },
         {
             "password": "",
