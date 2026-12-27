@@ -1,7 +1,7 @@
 import { fetchList } from '../content.js';
 import { getThumbnailFromId, getYoutubeIdFromUrl, shuffle } from '../util.js';
 
-import { config } from '../config.js';
+import { config, findList } from '../config.js';
 import { t } from '../i18n.js';
 import Spinner from '../components/Spinner.js';
 import Btn from '../components/Btn.js';
@@ -112,7 +112,7 @@ export default {
         this.fileInput.addEventListener('change', this.onImportUpload);
 
         // Load progress from local storage
-        const roulette = JSON.parse(localStorage.getItem('roulette'));
+        const roulette = JSON.parse(localStorage.getItem(this.saveKey));
 
         if (!roulette) {
             return;
@@ -122,6 +122,13 @@ export default {
         this.progression = roulette.progression;
     },
     computed: {
+        from() {
+            return findList(this.$route.params.list);
+        },
+        // 진행 상황은 리스트마다 따로 저장
+        saveKey() {
+            return this.from.id ? `roulette-${this.from.id}` : 'roulette';
+        },
         currentLevel() {
             return this.levels[this.progression.length];
         },
@@ -157,13 +164,19 @@ export default {
 
             this.loading = true;
 
-            const fullList = await fetchList();
+            const fullList = await fetchList(this.from);
 
             if (!fullList || fullList.some(([_, err]) => err)) {
                 this.loading = false;
                 this.showToast(
                     t('roulette.listError'),
                 );
+                return;
+            }
+
+            if (!fullList.length) {
+                this.loading = false;
+                this.showToast(t('roulette.empty'));
                 return;
             }
 
@@ -186,7 +199,7 @@ export default {
         },
         save() {
             localStorage.setItem(
-                'roulette',
+                this.saveKey,
                 JSON.stringify({
                     levels: this.levels,
                     progression: this.progression,
@@ -215,7 +228,7 @@ export default {
             this.givenUp = true;
 
             // Save progress
-            localStorage.removeItem('roulette');
+            localStorage.removeItem(this.saveKey);
         },
         onImport() {
             if (

@@ -54,15 +54,15 @@ export class GitHub {
         this.user = await this.#call('/user');
     }
 
-    /** 최신 커밋과 그 시점의 레벨 목록, 운영진 */
-    async read() {
-        const query = `query($owner: String!, $name: String!, $ref: String!) {
+    /** 최신 커밋과 그 시점의 레벨 목록. dir은 리스트의 폴더입니다. */
+    async read(dir) {
+        const query = `query($owner: String!, $name: String!, $ref: String!, $dir: String!) {
             repository(owner: $owner, name: $name) {
                 object(expression: $ref) {
                     ... on Commit {
                         oid
                         tree { oid }
-                        file(path: "data") {
+                        file(path: $dir) {
                             object {
                                 ... on Tree {
                                     entries { name object { ... on Blob { text } } }
@@ -75,27 +75,29 @@ export class GitHub {
         }`;
         const result = await this.#call('/graphql', 'POST', {
             query,
-            variables: { owner: OWNER, name: NAME, ref: BRANCH },
+            variables: { owner: OWNER, name: NAME, ref: BRANCH, dir },
         });
         const commit = result.data?.repository?.object;
         if (!commit) {
             throw new UserError('이 키로는 저장소를 읽을 수 없습니다. 키를 만들 때 MuckChallengeList 저장소를 선택했는지 확인해 주세요.');
         }
         const files = new Map(
-            commit.file.object.entries.map((e) => [e.name, e.object?.text]),
+            commit.file?.object?.entries?.map((e) => [e.name, e.object?.text]),
         );
         const load = (name) => {
             try {
                 return JSON.parse(files.get(`${name}.json`));
             } catch {
-                throw new UserError(`data/${name}.json 파일이 없거나 형식이 잘못됐습니다.`);
+                throw new UserError(`${dir}/${name}.json 파일이 없거나 형식이 잘못됐습니다.`);
             }
         };
         return {
+            dir,
             commit: commit.oid,
             tree: commit.tree.oid,
             levels: load('_list').map((path) => ({ ...load(path), path })),
-            editors: load('_editors'),
+            // 운영진은 첫 번째 리스트의 폴더에만 있고 모든 리스트가 함께 쓴다
+            editors: files.has('_editors.json') ? load('_editors') : undefined,
         };
     }
 
@@ -104,7 +106,7 @@ export class GitHub {
         const updated = new Date().toISOString();
         const before = new Map(old.levels.map((l) => [l.path, JSON.stringify(l)]));
         const file = (name, content) => ({
-            path: `data/${name}.json`, mode: '100644', type: 'blob', content: dump(content),
+            path: `${old.dir}/${name}.json`, mode: '100644', type: 'blob', content: dump(content),
         });
         const entries = [
             file('_list', levels.map((l) => l.path)),
@@ -118,7 +120,7 @@ export class GitHub {
             before.delete(level.path);
         }
         for (const path of before.keys()) {
-            entries.push({ path: `data/${path}.json`, mode: '100644', type: 'blob', sha: null });
+            entries.push({ path: `${old.dir}/${path}.json`, mode: '100644', type: 'blob', sha: null });
         }
 
         const tree = await this.#call(`${REPO}/git/trees`, 'POST', { base_tree: old.tree, tree: entries });
@@ -135,9 +137,9 @@ export class GitHub {
     }
 }
 
-export async function isLive(updated) {
+export async function isLive(updated, dir) {
     const response = await fetch(
-        `https://raw.githubusercontent.com/${OWNER}/${NAME}/${BRANCH}/data/all.json`,
+        `https://raw.githubusercontent.com/${OWNER}/${NAME}/${BRANCH}/${dir}/all.json`,
         { cache: 'no-cache' },
     );
     return Date.parse((await response.json()).updated) >= Date.parse(updated);

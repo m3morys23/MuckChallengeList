@@ -1,3 +1,4 @@
+import { config } from '/js/config.js';
 import { GitHub, isLive } from './github.js';
 import {
     EDIT_TITLES, TEMPLATE, UserError, addRecord, editLevel, insertLevel, levelToForm, moveLevel, parseForms,
@@ -7,6 +8,7 @@ const KEY = 'mcl-admin-key';
 const $ = (id) => document.getElementById(id);
 let github = null;
 let ticket = 0;
+let list = config.lists[0]; // 지금 관리하는 리스트
 let saved = []; // GitHub에 저장된 순서
 let order = []; // 화면에서 바꾸는 중인 순서
 let moved = new Set(); // 직접 옮긴 레벨
@@ -26,6 +28,7 @@ function forget() {
     github = null;
     ticket++;
     $('token').value = '';
+    pickList(config.lists[0]);
     show([]);
     $('record-form').reset();
     $('panel').hidden = true;
@@ -35,7 +38,7 @@ function forget() {
 
 /** 작업하는 동안 버튼을 막고 오류를 화면에 보여 줍니다. */
 async function run(message, work) {
-    const buttons = [...document.querySelectorAll('button')];
+    const buttons = [...document.querySelectorAll('button, #list')];
     buttons.forEach((b) => (b.disabled = true));
     ticket++;
     say(message);
@@ -53,6 +56,13 @@ async function run(message, work) {
         buttons.forEach((b) => (b.disabled = false));
         drawBoard();
     }
+}
+
+function pickList(next) {
+    list = next;
+    $('list').value = list.id;
+    $('apply').textContent = `${list.name}에 적용`;
+    $('board-title').textContent = `${list.name} 순위 변경`;
 }
 
 /** 저장된 최신 목록으로 화면 전체를 다시 그립니다. */
@@ -169,12 +179,14 @@ function edit(status, change, done = () => {}) {
         if (isDirty() && change !== changeOrder) {
             throw new UserError('저장하지 않은 순위 변경이 있습니다. 먼저 [순위 저장]이나 [되돌리기]를 눌러 주세요.');
         }
-        const old = await github.read();
+        const { dir, name } = list;
+        const old = await github.read(dir);
         const { levels, message, text } = change(old.levels);
-        const updated = await github.save(old, levels, message);
+        const mark = list === config.lists[0] ? '' : `[${name}] `;
+        const updated = await github.save(old, levels, mark + message);
         show(levels);
         done();
-        watch(text, updated);
+        watch(mark + text, updated, dir);
     });
 }
 
@@ -216,7 +228,7 @@ async function removeRecord({ path, name }, { user }) {
 async function login(token, remember) {
     const session = new GitHub(token);
     await session.login();
-    const { levels } = await session.read();
+    const { levels } = await session.read(list.dir);
     github = session;
     (remember ? localStorage : sessionStorage).setItem(KEY, token);
     $('token').value = '';
@@ -224,10 +236,10 @@ async function login(token, remember) {
     $('panel').hidden = false;
     $('logout').hidden = false;
     show(levels);
-    say('양식을 채우고 [사이트에 적용]을 누르세요.');
+    say('고칠 리스트를 고르고 작업을 시작하세요.');
 }
 
-async function watch(text, updated) {
+async function watch(text, updated, dir) {
     const mine = ++ticket;
     say(`${text}\n저장 완료. 사이트에 나타나기까지 최대 5분쯤 걸립니다...`);
     for (let i = 0; i < 40; i++) {
@@ -235,7 +247,7 @@ async function watch(text, updated) {
         if (mine !== ticket) {
             return;
         }
-        if (await isLive(updated).catch(() => false)) {
+        if (await isLive(updated, dir).catch(() => false)) {
             if (mine === ticket) {
                 say(`${text}\n사이트에 반영됐습니다.`);
             }
@@ -246,6 +258,23 @@ async function watch(text, updated) {
 }
 
 $('form').value = TEMPLATE;
+$('list').replaceChildren(...config.lists.map(({ id, name }) => new Option(name, id)));
+pickList(list);
+
+$('list').addEventListener('change', async () => {
+    const next = config.lists.find(({ id }) => id === $('list').value);
+    $('list').value = list.id; // 불러오기에 성공해야 바뀐다
+    if (isDirty() || (editing && isEdited())) {
+        say('저장하지 않은 내용이 있습니다. 저장하거나 [되돌리기]를 누른 뒤 리스트를 바꿔 주세요.', true);
+        return;
+    }
+    await run('불러오는 중...', async () => {
+        const { levels } = await github.read(next.dir);
+        pickList(next);
+        show(levels);
+        say(`이제 ${next.name}를 관리합니다. 레벨 ${levels.length}개가 있습니다.`);
+    });
+});
 
 $('login-form').addEventListener('submit', (event) => {
     event.preventDefault();
@@ -264,7 +293,7 @@ $('clear').addEventListener('click', () => {
 
 $('refresh').addEventListener('click', () => {
     run('불러오는 중...', async () => {
-        show((await github.read()).levels);
+        show((await github.read(list.dir)).levels);
         fillEdit();
         say('최신 순위입니다.');
     });

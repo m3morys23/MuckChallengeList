@@ -1,7 +1,7 @@
 import { store } from "../main.js";
 import { embed } from "../util.js";
 import { score } from "../score.js";
-import { config } from "../config.js";
+import { config, findList } from "../config.js";
 import { i18n } from "../i18n.js";
 import { fetchEditors, fetchList } from "../content.js";
 
@@ -138,7 +138,7 @@ export default {
     },
     async mounted() {
         // Hide loading spinner
-        this.list = await fetchList();
+        this.list = await fetchList(findList(this.$route.params.list));
         this.editors = await fetchEditors();
 
         // Error handling

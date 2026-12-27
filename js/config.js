@@ -1,7 +1,11 @@
 // 사이트 설정은 이 파일만 고치면 됩니다.
 export const config = {
-    // 사이트 이름 (왼쪽 위와 브라우저 탭에 표시)
-    name: 'Muck Challenge List',
+    // 챌린지리스트 목록. 왼쪽 위와 관리 창에서 고를 수 있고, 첫 번째가 처음에 보입니다.
+    // id: 주소에 붙는 이름 (첫 번째는 비워 둡니다), dir: 레벨이 저장되는 폴더
+    lists: [
+        { id: '', name: 'Muck Challenge List', dir: 'data' },
+        { id: 'spam', name: 'Spam Challenge List', dir: 'data/spam' },
+    ],
 
     // 링크. 비워 두면('') 버튼이 숨겨집니다.
     submitUrl: '', // 기록 제출용 구글 폼 주소
@@ -34,3 +38,8 @@ export const config = {
         ],
     },
 };
+
+/** 주소에 적힌 이름으로 리스트를 찾습니다. 없으면 첫 번째 리스트입니다. */
+export function findList(id) {
+    return config.lists.find((list) => list.id === id) ?? config.lists[0];
+}

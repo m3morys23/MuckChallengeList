@@ -7,6 +7,7 @@
 
 https://muckchallengelist.pages.dev/admin/ 에서 관리자 키로 들어갑니다. 키는 이 저장소의 Contents 권한이 Read and write인 GitHub fine-grained token입니다. 키를 저장소나 채팅에 올리지 마세요.
 
+- **관리할 리스트:** 맨 위에서 Muck Challenge List와 Spam Challenge List 중 고칠 리스트를 고릅니다. 레벨, 기록, 순위는 리스트마다 따로 저장됩니다.
 - **레벨 추가:** 양식을 붙여넣고 적용합니다.
 - **레벨 수정:** 레벨을 고르고 이름, 제작자, 베리파이어, ID, 영상, FPS, Bypass/CBF, 비밀번호를 고칩니다. 순위와 기록은 그대로입니다.
 - **기록 등재:** 레벨과 플레이어를 적어 클리어 기록을 넣습니다. 같은 플레이어를 다시 넣으면 기존 기록이 바뀝니다.
@@ -23,6 +24,10 @@ https://muckchallengelist.pages.dev/admin/ 에서 관리자 키로 들어갑니�
 - Python과 GitHub CLI(`gh auth login`)가 필요하고, 저장소를 수정할 권한이 있는 계정이어야 합니다.
 
 사이트는 이 저장소의 `data/all.json`을 읽습니다. `data`의 다른 파일(기록, 운영진)을 직접 고쳤다면, 프로그램으로 레벨을 적용할 때 `all.json`에 함께 반영됩니다.
+
+## 챌린지리스트 여러 개
+
+리스트 목록은 `js/config.js`의 `lists`에 있습니다. 첫 번째 리스트는 `data`, Spam Challenge List는 `data/spam`에 저장됩니다. 새 리스트는 `lists`에 한 줄을 더하고, 그 폴더에 `_list.json`(`[]`)과 `all.json`(`{"levels": []}`)을 만들면 됩니다. 컴퓨터 프로그램은 Muck Challenge List만 고칩니다.
 
 ## 디자인과 설정
 

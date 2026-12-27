@@ -1,3 +1,4 @@
+import { findList } from '../config.js';
 import { fetchLeaderboard } from '../content.js';
 import { localize } from '../util.js';
 
@@ -99,7 +100,9 @@ export default {
         },
     },
     async mounted() {
-        const [leaderboard, err] = await fetchLeaderboard();
+        const [leaderboard, err] = await fetchLeaderboard(
+            findList(this.$route.params.list),
+        );
         this.leaderboard = leaderboard;
         this.err = err;
         // Hide loading spinner

@@ -32,6 +32,10 @@
         </main>
 
         <main id="panel" hidden>
+            <div class="pick-list">
+                <label for="list">관리할 리스트</label>
+                <select id="list"></select>
+            </div>
             <section>
                 <div class="tabs" role="tablist">
                     <button id="tab-level" role="tab" aria-controls="view-level" aria-selected="true">레벨 추가</button>
@@ -121,7 +125,7 @@
                 </div>
             </section>
             <section>
-                <h2>순위 변경</h2>
+                <h2 id="board-title">순위 변경</h2>
                 <p class="hint">화살표를 누르거나 순위 숫자를 고친 뒤 저장하세요.</p>
                 <ol id="board"></ol>
                 <div class="row">

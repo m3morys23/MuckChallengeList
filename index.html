@@ -28,16 +28,23 @@
     <body id="app" v-cloak>
         <header :class="{ dark: store.dark }">
             <div class="logo">
-                <p class="site-name" v-text="config.name"></p>
+                <select
+                    class="site-name"
+                    :aria-label="$t('nav.chooseList')"
+                    :value="list.id"
+                    @change="pickList($event.target.value)"
+                >
+                    <option v-for="item in config.lists" :value="item.id">{{ item.name }}</option>
+                </select>
             </div>
             <nav class="nav">
-                <router-link class="nav__tab" to="/">
+                <router-link class="nav__tab" :to="page('list')">
                     <span class="type-label-lg">{{ $t('nav.list') }}</span>
                 </router-link>
-                <router-link class="nav__tab" to="/leaderboard">
+                <router-link class="nav__tab" :to="page('leaderboard')">
                     <span class="type-label-lg">{{ $t('nav.leaderboard') }}</span>
                 </router-link>
-                <router-link class="nav__tab" to="/roulette">
+                <router-link class="nav__tab" :to="page('roulette')">
                     <span class="type-label-lg">{{ $t('nav.roulette') }}</span>
                 </router-link>
                 <div class="nav__actions">
@@ -77,6 +84,6 @@
                 </div>
             </nav>
         </header>
-        <router-view :class="{ dark: store.dark }"></router-view>
+        <router-view :key="list.id" :class="{ dark: store.dark }"></router-view>
     </body>
 </html>

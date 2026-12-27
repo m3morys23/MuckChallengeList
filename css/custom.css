@@ -29,10 +29,26 @@ header {
     background-color: var(--color-header);
     color: var(--color-on-header);
 }
+/* 왼쪽 위 이름. 누르면 다른 챌린지리스트를 고릅니다. */
 .site-name {
+    max-width: 100%;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 0.5rem;
+    background-color: transparent;
+    color: inherit;
+    font-family: "Lexend Deca", "IBM Plex Sans KR", sans-serif;
     font-weight: 700;
     font-size: 1.25rem;
-    white-space: nowrap;
+    cursor: pointer;
+}
+.site-name:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+.site-name option {
+    background-color: var(--color-header);
+    color: var(--color-on-header);
+    font-size: 1rem;
 }
 .nav .nav__tab {
     white-space: nowrap;
@@ -241,5 +257,9 @@ header {
         right: 1rem;
         height: 2.25rem;
         margin: 0;
+    }
+    .site-name {
+        padding: 0.3rem 0.25rem;
+        font-size: 1.05rem;
     }
 }

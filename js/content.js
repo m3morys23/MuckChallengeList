@@ -1,3 +1,4 @@
+import { config } from './config.js';
 import { round, score } from './score.js';
 
 /**
@@ -5,20 +6,20 @@ import { round, score } from './score.js';
  * 1. GitHub: 레벨 추가 프로그램이 고치는 최신 데이터
  * 2. 사이트에 함께 올린 사본: GitHub에 접속할 수 없을 때만 사용
  */
-const sources = [
-    'https://raw.githubusercontent.com/m3morys23/MuckChallengeList/main/data/all.json',
-    'data/all.json',
+const sources = (dir) => [
+    `https://raw.githubusercontent.com/m3morys23/MuckChallengeList/main/${dir}/all.json`,
+    `${dir}/all.json`,
 ];
 
-let bundle;
+const bundles = {};
 
-function fetchBundle() {
-    bundle ??= loadBundle();
-    return bundle;
+function fetchBundle({ dir }) {
+    bundles[dir] ??= loadBundle(dir);
+    return bundles[dir];
 }
 
-async function loadBundle() {
-    for (const url of sources) {
+async function loadBundle(dir) {
+    for (const url of sources(dir)) {
         try {
             const result = await fetch(url, { cache: 'no-cache' });
             if (result.ok) {
@@ -33,8 +34,8 @@ async function loadBundle() {
 }
 
 /** 레벨마다 [레벨, 오류] 형태로 돌려줍니다. */
-export async function fetchList() {
-    const data = await fetchBundle();
+export async function fetchList(from) {
+    const data = await fetchBundle(from);
     return (
         data?.levels.map((level) => [
             {
@@ -48,12 +49,13 @@ export async function fetchList() {
     );
 }
 
+/** 운영진은 모든 리스트가 함께 씁니다. */
 export async function fetchEditors() {
-    return (await fetchBundle())?.editors ?? null;
+    return (await fetchBundle(config.lists[0]))?.editors ?? null;
 }
 
-export async function fetchLeaderboard() {
-    const list = await fetchList();
+export async function fetchLeaderboard(from) {
+    const list = await fetchList(from);
     if (!list) {
         return [[], ['_list']];
     }
