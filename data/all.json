@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-27T14:23:26.898Z",
+    "updated": "2026-12-27T17:46:11.630Z",
     "editors": [
         {
             "role": "owner",
@@ -53,6 +53,23 @@
             "bypass": "CBF",
             "percentToQualify": 100,
             "path": "id_148799001"
+        },
+        {
+            "path": "id_147684444",
+            "password": "",
+            "records": [],
+            "id": 147684444,
+            "name": "SGN",
+            "listName": "NABENG",
+            "author": "나벵",
+            "creators": [
+                "나벵"
+            ],
+            "verifier": "나벵",
+            "verification": "https://www.youtube.com/watch?v=0Ohb_jYg30g",
+            "fps": "240",
+            "bypass": "X",
+            "percentToQualify": 100
         },
         {
             "password": "",
