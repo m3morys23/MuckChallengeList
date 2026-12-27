@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-27T13:55:42.057Z",
+    "updated": "2026-12-27T13:56:42.634Z",
     "editors": [
         {
             "role": "owner",
@@ -86,7 +86,14 @@
         },
         {
             "password": "",
-            "records": [],
+            "records": [
+                {
+                    "user": "muck",
+                    "link": "https://www.youtube.com/watch?v=rd2YTKAOzyI",
+                    "percent": 100,
+                    "hz": 120
+                }
+            ],
             "id": 148056655,
             "name": "gone home",
             "listName": "zoding",

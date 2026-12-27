@@ -1,6 +1,13 @@
 {
     "password": "",
-    "records": [],
+    "records": [
+        {
+            "user": "muck",
+            "link": "https://www.youtube.com/watch?v=rd2YTKAOzyI",
+            "percent": 100,
+            "hz": 120
+        }
+    ],
     "id": 148056655,
     "name": "gone home",
     "listName": "zoding",
