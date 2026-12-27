@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-27T14:38:31.203Z",
+    "updated": "2026-12-27T14:46:51.274Z",
     "levels": [
         {
             "password": "",
@@ -19,7 +19,6 @@
             "path": "id_152912146"
         },
         {
-            "path": "id_149945057",
             "password": "",
             "records": [],
             "id": 149945057,
@@ -32,6 +31,24 @@
             "verifier": "KURuA",
             "verification": "https://www.youtube.com/watch?v=2kN9LJCAp-U",
             "fps": "60",
+            "bypass": "no cbf",
+            "percentToQualify": 100,
+            "path": "id_149945057"
+        },
+        {
+            "path": "id_154040180",
+            "password": "",
+            "records": [],
+            "id": 154040180,
+            "name": "spam",
+            "listName": "KURuA",
+            "author": "bluelovegd11",
+            "creators": [
+                "bluelovegd11"
+            ],
+            "verifier": "KURuA",
+            "verification": "https://www.youtube.com/watch?v=4-Ybf3zXgeg",
+            "fps": "120",
             "bypass": "no cbf",
             "percentToQualify": 100
         },
