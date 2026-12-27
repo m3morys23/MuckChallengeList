@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-27T13:40:58.857Z",
+    "updated": "2026-12-27T14:35:19.620Z",
     "levels": [
         {
             "password": "",
@@ -19,7 +19,23 @@
             "path": "id_152912146"
         },
         {
-            "path": "id_144192033",
+            "path": "id_149945057",
+            "password": "",
+            "records": [],
+            "id": 149945057,
+            "name": "HAHA",
+            "listName": "HAHA",
+            "author": "zsh",
+            "creators": [
+                "zsh"
+            ],
+            "verifier": "kurua(필연)",
+            "verification": "https://www.youtube.com/watch?v=2kN9LJCAp-U",
+            "fps": "60",
+            "bypass": "no cbf",
+            "percentToQualify": 100
+        },
+        {
             "password": "",
             "records": [],
             "id": 144192033,
@@ -33,7 +49,8 @@
             "verification": "https://www.youtube.com/watch?v=XY8yUbjDQ2E",
             "fps": "240",
             "bypass": "O",
-            "percentToQualify": 100
+            "percentToQualify": 100,
+            "path": "id_144192033"
         },
         {
             "password": "",
