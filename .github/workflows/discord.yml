@@ -1,0 +1,21 @@
+# 레벨 데이터가 저장되면 바뀐 순위를 디스코드 채널에 알립니다.
+name: Discord
+on:
+  push:
+    branches: [main]
+    paths: ['data/**/all.json']
+  workflow_dispatch: # 직접 실행하면 연결 확인 메시지를 보냅니다
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: python3 tools/discord_notify.py
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          BEFORE: ${{ github.event.before }}
