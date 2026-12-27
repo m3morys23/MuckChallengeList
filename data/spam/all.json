@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-27T14:46:51.274Z",
+    "updated": "2026-12-27T16:02:29.836Z",
     "levels": [
         {
             "password": "",
@@ -36,7 +36,6 @@
             "path": "id_149945057"
         },
         {
-            "path": "id_154040180",
             "password": "",
             "records": [],
             "id": 154040180,
@@ -49,8 +48,9 @@
             "verifier": "KURuA",
             "verification": "https://www.youtube.com/watch?v=4-Ybf3zXgeg",
             "fps": "120",
-            "bypass": "no cbf",
-            "percentToQualify": 100
+            "bypass": "X",
+            "percentToQualify": 100,
+            "path": "id_154040180"
         },
         {
             "password": "",
