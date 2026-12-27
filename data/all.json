@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-27T13:17:11.489Z",
+    "updated": "2026-12-27T13:30:31.292Z",
     "editors": [
         {
             "role": "owner",
@@ -129,23 +129,6 @@
             "bypass": "x",
             "percentToQualify": 100,
             "path": "id_149757112"
-        },
-        {
-            "password": "",
-            "records": [],
-            "id": 148056655,
-            "name": "gone home",
-            "listName": "zoding",
-            "author": "zoding130",
-            "creators": [
-                "zoding130"
-            ],
-            "verifier": "zoding130",
-            "verification": "https://www.youtube.com/watch?v=R9S0kIGBLQA",
-            "fps": "240",
-            "bypass": "O",
-            "percentToQualify": 100,
-            "path": "id_148056655"
         },
         {
             "password": "",
