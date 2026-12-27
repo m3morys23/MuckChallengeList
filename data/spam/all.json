@@ -1,23 +1,6 @@
 {
-    "updated": "2026-12-27T13:39:56.652Z",
+    "updated": "2026-12-27T13:40:39.102Z",
     "levels": [
-        {
-            "path": "id_151444912",
-            "password": "",
-            "records": [],
-            "id": 151444912,
-            "name": "IDK Spam Challenge",
-            "listName": "HayooN",
-            "author": "HayooN",
-            "creators": [
-                "HayooN"
-            ],
-            "verifier": "HayooN",
-            "verification": "https://www.youtube.com/watch?v=RXszx_B3ZL8",
-            "fps": "240",
-            "bypass": "O",
-            "percentToQualify": 100
-        },
         {
             "password": "",
             "records": [],
@@ -34,6 +17,23 @@
             "bypass": "X",
             "percentToQualify": 100,
             "path": "id_152912146"
+        },
+        {
+            "password": "",
+            "records": [],
+            "id": 151444912,
+            "name": "IDK Spam Challenge",
+            "listName": "HayooN",
+            "author": "HayooN",
+            "creators": [
+                "HayooN"
+            ],
+            "verifier": "HayooN",
+            "verification": "https://www.youtube.com/watch?v=RXszx_B3ZL8",
+            "fps": "240",
+            "bypass": "O",
+            "percentToQualify": 100,
+            "path": "id_151444912"
         }
     ]
 }
