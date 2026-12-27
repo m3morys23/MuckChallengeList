@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-27T08:17:20.047Z",
+    "updated": "2026-12-27T11:06:34.514Z",
     "editors": [
         {
             "role": "owner",
@@ -134,7 +134,6 @@
             "path": "id_115323947"
         },
         {
-            "path": "id_154664469",
             "password": "",
             "records": [],
             "id": 154664469,
@@ -148,7 +147,8 @@
             "verification": "https://www.youtube.com/watch?v=PTpZruupNxE",
             "fps": "240",
             "bypass": "X",
-            "percentToQualify": 100
+            "percentToQualify": 100,
+            "path": "id_154664469"
         },
         {
             "password": "",
@@ -186,14 +186,7 @@
         },
         {
             "password": "",
-            "records": [
-                {
-                    "user": "주노",
-                    "link": "https://www.youtube.com/watch?v=gi8frHwmTs8",
-                    "percent": 100,
-                    "hz": 240
-                }
-            ],
+            "records": [],
             "id": 154612278,
             "name": "Marxs Demise",
             "listName": "RedStaR",
