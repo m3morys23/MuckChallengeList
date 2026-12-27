@@ -1,6 +1,13 @@
 {
     "password": "",
-    "records": [],
+    "records": [
+        {
+            "user": "muck",
+            "link": "https://www.youtube.com/watch?v=PH2PJ1QU8Xc",
+            "percent": 100,
+            "hz": 240
+        }
+    ],
     "id": 131283563,
     "name": "Engine",
     "listName": "HayooN",
