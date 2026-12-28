@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-27T16:02:58.884Z",
+    "updated": "2026-12-28T10:09:14.907Z",
     "levels": [
         {
             "password": "",
@@ -36,6 +36,23 @@
             "path": "id_149945057"
         },
         {
+            "path": "id_148577280",
+            "password": "",
+            "records": [],
+            "id": 148577280,
+            "name": "pilyeon god",
+            "listName": "KURuA",
+            "author": "KURuA",
+            "creators": [
+                "KURuA"
+            ],
+            "verifier": "KURuA",
+            "verification": "https://www.youtube.com/watch?v=TsKVniVPtJ4",
+            "fps": "60",
+            "bypass": "CBF",
+            "percentToQualify": 100
+        },
+        {
             "password": "",
             "records": [],
             "id": 154040180,
@@ -53,7 +70,6 @@
             "path": "id_154040180"
         },
         {
-            "path": "id_152043704",
             "password": "",
             "records": [],
             "id": 152043704,
@@ -67,7 +83,8 @@
             "verification": "https://www.youtube.com/watch?v=tUX20b-2NCs",
             "fps": "60",
             "bypass": "no cbf",
-            "percentToQualify": 100
+            "percentToQualify": 100,
+            "path": "id_152043704"
         },
         {
             "password": "",
