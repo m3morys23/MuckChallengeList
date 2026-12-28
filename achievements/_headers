@@ -1,0 +1,4 @@
+/admin/*
+  X-Frame-Options: DENY
+  X-Robots-Tag: noindex
+  Cache-Control: no-cache

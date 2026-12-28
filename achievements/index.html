@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Muck Achievements</title>
+        <!-- 아이콘을 바꾸려면 list_icon.png 파일을 교체하세요 -->
+        <link rel="icon" href="list_icon.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Lexend+Deca:wght@500;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/reset.css" />
+        <link rel="stylesheet" href="css/typography.css" />
+        <link rel="stylesheet" href="css/main.css" />
+        <link rel="stylesheet" href="css/list.css" />
+        <link rel="stylesheet" href="css/nav.css" />
+        <link rel="stylesheet" href="css/custom.css" />
+        <script src="https://unpkg.com/vue@3.2.31/dist/vue.global.prod.js"></script>
+        <script type="module" src="js/main.js"></script>
+    </head>
+    <body id="app" v-cloak>
+        <header :class="{ dark: dark }">
+            <div class="logo">
+                <p class="site-name">{{ config.name }}</p>
+            </div>
+            <nav class="nav">
+                <a class="nav__tab active" href="./">
+                    <span class="type-label-lg">{{ $t('nav.list') }}</span>
+                </a>
+                <div class="nav__actions">
+                    <select
+                        class="nav__lang type-label-md"
+                        :aria-label="$t('nav.language')"
+                        :value="i18n.lang"
+                        @change="i18n.setLang($event.target.value)"
+                    >
+                        <option v-for="(name, code) in languages" :value="code" :lang="code">{{ name }}</option>
+                    </select>
+                    <button
+                        class="nav__icon"
+                        :aria-label="$t(dark ? 'nav.toLight' : 'nav.toDark')"
+                        @click.prevent="toggleDark()"
+                    >
+                        <img
+                            :src="dark ? 'assets/light.svg' : 'assets/dark.svg'"
+                            alt=""
+                        />
+                    </button>
+                    <a
+                        v-if="config.discordUrl"
+                        class="nav__icon"
+                        :href="config.discordUrl"
+                        target="_blank"
+                    >
+                        <img src="assets/discord.svg" :alt="$t('nav.discord')" />
+                    </a>
+                    <a
+                        v-if="config.submitUrl"
+                        class="nav__cta type-label-lg"
+                        :href="config.submitUrl"
+                        target="_blank"
+                        >{{ $t('nav.submit') }}</a
+                    >
+                </div>
+            </nav>
+        </header>
+        <list :class="{ dark }" :dark="dark"></list>
+    </body>
+</html>

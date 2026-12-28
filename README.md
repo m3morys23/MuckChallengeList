@@ -36,6 +36,15 @@ https://muckchallengelist.pages.dev/admin/ 에서 관리자 키로 들어갑니�
 - 채널의 웹후크 주소는 저장소의 Settings → Secrets and variables → Actions에 `DISCORD_WEBHOOK`이라는 이름으로 넣습니다. 이 주소를 아는 사람은 누구나 채널에 글을 쓸 수 있으니 파일이나 채팅에 적지 마세요.
 - Actions 탭의 Discord에서 `Run workflow`를 누르면 연결 확인 메시지를 보냅니다.
 
+## Muck Achievements
+
+유저들의 하디스트를 순위대로 보여 주는 별도의 사이트입니다. 포인트는 없고, 한 사람당 하나만 올라갑니다.
+
+- 공개 주소: https://muckachievements.pages.dev/ (관리 창은 `/admin/`)
+- 코드는 `achievements` 폴더, 순위는 `achievements/data/list.json`에 있습니다. 관리 창은 Muck Challenge List와 같은 관리자 키를 씁니다.
+- 이름, 운영진, 규칙은 `achievements/js/config.js`에서 바꿉니다.
+- `data`를 뺀 나머지를 고쳤을 때는 `achievements` 폴더 안의 파일을 zip으로 묶어 Cloudflare의 `muckachievements` 프로젝트에 올리세요.
+
 ## 디자인과 설정
 
 이름, 규칙, 점수는 `js/config.js`, 색은 `css/custom.css`, 화면에 나오는 문구(영어·한국어)는 `js/i18n.js`에서 바꿉니다. 처음 방문하면 영어로 보이고, 오른쪽 위에서 언어를 고를 수 있습니다.

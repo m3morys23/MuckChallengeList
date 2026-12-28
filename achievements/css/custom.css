@@ -1,0 +1,206 @@
+/* 템플릿 위에 덧씌운 디자인. 색은 여기서 바꾸세요. */
+:root {
+    --color-background: #f6f6f2;
+    --color-on-background: #17181c;
+    --color-background-hover: #e6e6de;
+    --color-on-background-hover: #17181c;
+    --color-primary: #ffd02e;
+    --color-on-primary: #17181c;
+    --color-muted: #5c5e66;
+    --color-header: #17181c;
+    --color-on-header: #f6f6f2;
+}
+main.dark,
+header.dark {
+    --color-background: #1d1f24;
+    --color-on-background: #f1f1ec;
+    --color-background-hover: #2c2f36;
+    --color-on-background-hover: #f1f1ec;
+    --color-primary: #ffd02e;
+    --color-on-primary: #17181c;
+    --color-muted: #a9acb6;
+    --color-header: #121317;
+}
+body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+header {
+    background-color: var(--color-header);
+    color: var(--color-on-header);
+}
+.site-name {
+    font-family: "Lexend Deca", "IBM Plex Sans KR", sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    white-space: nowrap;
+}
+.nav .nav__tab {
+    white-space: nowrap;
+}
+.nav .nav__tab.active,
+.nav .nav__tab:hover {
+    border-color: var(--color-primary);
+}
+.nav .nav__actions .nav__cta {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    white-space: nowrap;
+}
+.nav .nav__actions .nav__cta {
+    box-shadow: none;
+}
+:focus-visible {
+    outline: 3px solid #3b82f6;
+    outline-offset: 2px;
+}
+.page-list .level-container .level .video {
+    width: 100%;
+    border: 0;
+}
+.no-video {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-background-hover);
+    color: var(--color-muted);
+}
+.page-list .level-container .level .stats {
+    flex-wrap: wrap;
+}
+.page-list .meta .rules {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+.page-list .meta .rules p {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+@media screen and (max-width: 900px) {
+    body {
+        height: auto;
+        min-height: 100%;
+    }
+    header {
+        height: auto;
+        flex-direction: column;
+        padding: 0.75rem 1rem 0;
+        gap: 0.25rem;
+    }
+    header .logo {
+        align-self: flex-start;
+    }
+    .nav {
+        column-gap: 0.25rem;
+        min-height: 3rem;
+    }
+    .nav .nav__actions .nav__cta {
+        margin-left: 0.25rem;
+        padding: 0.75rem;
+    }
+    main,
+    main.page-list {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+    }
+    main > div {
+        overflow-y: visible;
+    }
+    .page-list .list-container {
+        max-height: 45vh;
+        overflow-y: auto;
+        padding: 1rem;
+        border-bottom: 1px solid var(--color-background-hover);
+        flex-shrink: 0;
+    }
+    .page-list .level-container,
+    .page-list .meta-container {
+        padding: 1.5rem 1rem;
+    }
+    .page-list .level-container .level {
+        padding-right: 0;
+    }
+    .page-list .level-container .level .stats {
+        gap: 1rem;
+    }
+    h1 {
+        font-size: 2.25rem;
+        line-height: 1.2;
+        letter-spacing: -1px;
+    }
+}
+
+/* 순위가 줄바꿈되지 않게 */
+.rank {
+    white-space: nowrap;
+}
+
+/* 목록: 플레이어 이름 아래에 하디스트 레벨 */
+.page-list .list .level button {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+.page-list .list .hardest {
+    font-family: "Lexend Deca", "IBM Plex Sans KR", sans-serif;
+    font-size: 0.875rem;
+    opacity: 0.8;
+}
+.page-list .level-container .no-players {
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 템플릿 출처 표시 */
+.page-list .meta .credit {
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    opacity: 0.6;
+}
+
+/* 언어 선택 */
+[v-cloak] {
+    display: none;
+}
+.nav .nav__actions .nav__lang {
+    height: 2.5rem;
+    margin-right: 0.25rem;
+    padding: 0 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 0.5rem;
+    background-color: transparent;
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
+}
+.nav .nav__actions .nav__lang:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+.nav .nav__actions .nav__lang option {
+    background-color: var(--color-header);
+    color: var(--color-on-header);
+}
+
+@media screen and (max-width: 900px) {
+    header {
+        position: relative;
+    }
+    .nav {
+        flex-wrap: wrap;
+    }
+    /* 휴대폰에서는 사이트 이름 오른쪽에 표시 */
+    .nav .nav__actions .nav__lang {
+        position: absolute;
+        top: 0.5rem;
+        right: 1rem;
+        height: 2.25rem;
+        margin: 0;
+    }
+    .site-name {
+        line-height: 2.25rem;
+    }
+}

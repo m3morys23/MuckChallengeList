@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex, nofollow" />
+        <meta name="referrer" content="no-referrer" />
+        <!-- 키를 다루는 화면이라 외부 스크립트를 막고 GitHub 에만 접속하게 한다 -->
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'"
+        />
+        <title>Muck Achievements 관리</title>
+        <link rel="icon" href="/list_icon.png" />
+        <link rel="stylesheet" href="/admin/admin.css" />
+        <script type="module" src="/admin/admin.js"></script>
+    </head>
+    <body>
+        <header>
+            <h1>Muck Achievements 관리</h1>
+            <a href="/">사이트 보기</a>
+            <button id="logout" class="plain" hidden>로그아웃</button>
+        </header>
+
+        <main id="login">
+            <form id="login-form">
+                <label for="token">관리자 키</label>
+                <input id="token" type="password" autocomplete="off" spellcheck="false" required />
+                <label class="check"><input id="remember" type="checkbox" /> 이 기기에서 기억하기 (내 기기에서만 켜세요)</label>
+                <button>들어가기</button>
+            </form>
+        </main>
+
+        <main id="panel" hidden>
+            <section>
+                <div class="tabs" role="tablist">
+                    <button id="tab-add" role="tab" aria-controls="view-add" aria-selected="true">하디스트 추가</button>
+                    <button id="tab-edit" role="tab" aria-controls="view-edit" aria-selected="false">정보 수정</button>
+                </div>
+
+                <div id="view-add" role="tabpanel" aria-labelledby="tab-add">
+                    <label for="form">하디스트 양식 (여러 개를 이어서 붙여넣어도 됩니다)</label>
+                    <textarea id="form" rows="12" spellcheck="false"></textarea>
+                    <p class="hint">이미 있는 플레이어를 다시 넣으면 새 하디스트로 바뀝니다.</p>
+                    <div class="row">
+                        <button id="apply">사이트에 적용</button>
+                        <button id="clear" class="plain">양식 비우기</button>
+                    </div>
+                </div>
+
+                <div id="view-edit" role="tabpanel" aria-labelledby="tab-edit" hidden>
+                    <form id="edit-form" class="fields">
+                        <label for="edit-target">고칠 플레이어</label>
+                        <select id="edit-target"></select>
+                        <div class="pair">
+                            <div>
+                                <label for="edit-player">플레이어 이름</label>
+                                <input id="edit-player" type="text" autocomplete="off" spellcheck="false" />
+                            </div>
+                            <div>
+                                <label for="edit-level">하디스트 레벨</label>
+                                <input id="edit-level" type="text" autocomplete="off" spellcheck="false" />
+                            </div>
+                        </div>
+                        <div class="pair">
+                            <div>
+                                <label for="edit-creator">제작자 (여러 명이면 쉼표로)</label>
+                                <input id="edit-creator" type="text" autocomplete="off" spellcheck="false" />
+                            </div>
+                            <div>
+                                <label for="edit-id">레벨 ID</label>
+                                <input id="edit-id" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" />
+                            </div>
+                        </div>
+                        <div class="pair">
+                            <div>
+                                <label for="edit-fps">FPS</label>
+                                <input id="edit-fps" type="text" autocomplete="off" spellcheck="false" />
+                            </div>
+                            <div>
+                                <label for="edit-bypass">Bypass / CBF</label>
+                                <input id="edit-bypass" type="text" autocomplete="off" spellcheck="false" />
+                            </div>
+                        </div>
+                        <label for="edit-video">유튜브 영상 주소</label>
+                        <input id="edit-video" type="text" inputmode="url" autocomplete="off" spellcheck="false" />
+                        <div class="row">
+                            <button>수정 저장</button>
+                            <button id="edit-reset" type="button" class="plain">되돌리기</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+            <section>
+                <h2>순위 변경</h2>
+                <p class="hint">화살표를 누르거나 순위 숫자를 고친 뒤 저장하세요.</p>
+                <ol id="board"></ol>
+                <div class="row">
+                    <button id="save-order" disabled>순위 저장</button>
+                    <button id="reset-order" class="plain" disabled>되돌리기</button>
+                    <button id="refresh" class="plain">새로고침</button>
+                    <button id="delete" class="danger">선택한 플레이어 삭제</button>
+                </div>
+            </section>
+        </main>
+        <p id="status" role="status"></p>
+
+        <dialog id="confirm">
+            <h2 id="confirm-title"></h2>
+            <p id="confirm-names"></p>
+            <div class="row">
+                <button id="confirm-yes" class="danger">삭제</button>
+                <button id="confirm-no" class="plain">취소</button>
+            </div>
+        </dialog>
+    </body>
+</html>
