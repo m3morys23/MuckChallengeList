@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-28T10:09:31.574Z",
+    "updated": "2026-12-29T07:56:30.550Z",
     "levels": [
         {
             "password": "",
@@ -119,6 +119,23 @@
             "bypass": "O",
             "percentToQualify": 100,
             "path": "id_151444912"
+        },
+        {
+            "path": "id_154777571",
+            "password": "",
+            "records": [],
+            "id": 154777571,
+            "name": "Just No",
+            "listName": "C4",
+            "author": "composition4",
+            "creators": [
+                "composition4"
+            ],
+            "verifier": "composition4",
+            "verification": "https://www.youtube.com/watch?v=GP6-d27Hrak",
+            "fps": "240",
+            "bypass": "CBF",
+            "percentToQualify": 100
         }
     ]
 }
