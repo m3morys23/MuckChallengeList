@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-30T01:41:54.219Z",
+    "updated": "2026-12-30T01:42:23.224Z",
     "editors": [
         {
             "role": "owner",
@@ -155,6 +155,12 @@
                 {
                     "user": "muck",
                     "link": "https://www.youtube.com/watch?v=PH2PJ1QU8Xc",
+                    "percent": 100,
+                    "hz": 240
+                },
+                {
+                    "user": "박광덕",
+                    "link": "https://youtu.be/IvGOJG52Wdc",
                     "percent": 100,
                     "hz": 240
                 }
