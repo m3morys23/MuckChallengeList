@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-30T07:02:17.250Z",
+    "updated": "2026-12-30T10:12:16.608Z",
     "editors": [
         {
             "role": "owner",
@@ -197,6 +197,12 @@
                 {
                     "user": "박광덕",
                     "link": "https://youtu.be/-8VLbsAOJBU",
+                    "percent": 100,
+                    "hz": 240
+                },
+                {
+                    "user": "gamsahapnida",
+                    "link": "https://www.youtube.com/watch?v=db4HrG_HM5o&feature=youtu.be",
                     "percent": 100,
                     "hz": 240
                 }
