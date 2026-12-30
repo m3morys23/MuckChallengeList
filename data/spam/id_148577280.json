@@ -1,6 +1,13 @@
 {
     "password": "",
-    "records": [],
+    "records": [
+        {
+            "user": "주노",
+            "link": "https://www.youtube.com/watch?v=trQ5GTkGVwU",
+            "percent": 100,
+            "hz": 240
+        }
+    ],
     "id": 148577280,
     "name": "pilyeon god",
     "listName": "KURuA",

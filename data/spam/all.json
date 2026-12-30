@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-29T07:56:30.550Z",
+    "updated": "2026-12-30T15:26:02.186Z",
     "levels": [
         {
             "password": "",
@@ -20,7 +20,14 @@
         },
         {
             "password": "",
-            "records": [],
+            "records": [
+                {
+                    "user": "주노",
+                    "link": "https://www.youtube.com/watch?v=trQ5GTkGVwU",
+                    "percent": 100,
+                    "hz": 240
+                }
+            ],
             "id": 148577280,
             "name": "pilyeon god",
             "listName": "KURuA",
@@ -121,7 +128,6 @@
             "path": "id_151444912"
         },
         {
-            "path": "id_154777571",
             "password": "",
             "records": [],
             "id": 154777571,
@@ -135,7 +141,8 @@
             "verification": "https://www.youtube.com/watch?v=GP6-d27Hrak",
             "fps": "240",
             "bypass": "CBF",
-            "percentToQualify": 100
+            "percentToQualify": 100,
+            "path": "id_154777571"
         }
     ]
 }
