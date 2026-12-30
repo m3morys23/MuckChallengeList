@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-30T15:26:02.186Z",
+    "updated": "2026-12-30T15:26:40.692Z",
     "levels": [
         {
             "password": "",
@@ -129,7 +129,14 @@
         },
         {
             "password": "",
-            "records": [],
+            "records": [
+                {
+                    "user": "지메러",
+                    "link": "https://youtu.be/5QsKyBrwPsE",
+                    "percent": 100,
+                    "hz": 240
+                }
+            ],
             "id": 154777571,
             "name": "Just No",
             "listName": "C4",
