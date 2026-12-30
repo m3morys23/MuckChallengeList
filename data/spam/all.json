@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-30T15:26:40.692Z",
+    "updated": "2026-12-30T15:27:56.493Z",
     "levels": [
         {
             "password": "",
@@ -95,7 +95,14 @@
         },
         {
             "password": "",
-            "records": [],
+            "records": [
+                {
+                    "user": "KURuA",
+                    "link": "https://youtu.be/y61uFbl9bms?si=7oU211sX3pBKgLm5",
+                    "percent": 100,
+                    "hz": 60
+                }
+            ],
             "id": 144192033,
             "name": "when i",
             "listName": "zoding",
