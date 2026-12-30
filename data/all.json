@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-29T15:24:27.851Z",
+    "updated": "2026-12-30T01:41:54.219Z",
     "editors": [
         {
             "role": "owner",
@@ -56,7 +56,14 @@
         },
         {
             "password": "",
-            "records": [],
+            "records": [
+                {
+                    "user": "박광덕",
+                    "link": "https://youtu.be/lSbC1YribCY",
+                    "percent": 100,
+                    "hz": 240
+                }
+            ],
             "id": 147684444,
             "name": "SGN",
             "listName": "NABENG",
