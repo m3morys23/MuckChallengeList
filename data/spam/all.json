@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-30T15:28:23.795Z",
+    "updated": "2026-12-30T15:29:12.503Z",
     "levels": [
         {
             "password": "",
@@ -75,6 +75,23 @@
             "bypass": "X",
             "percentToQualify": 100,
             "path": "id_152912146"
+        },
+        {
+            "path": "id_153154766",
+            "password": "",
+            "records": [],
+            "id": 153154766,
+            "name": "aCe",
+            "listName": "RedStaR",
+            "author": "RedStaR",
+            "creators": [
+                "RedStaR"
+            ],
+            "verifier": "RedStaR",
+            "verification": "https://www.youtube.com/watch?v=KV1VEHeouts",
+            "fps": "240",
+            "bypass": "CBF",
+            "percentToQualify": 100
         },
         {
             "password": "",
