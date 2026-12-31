@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-30T14:51:42.078Z",
+    "updated": "2026-12-31T12:21:50.769Z",
     "players": [
         {
             "player": "acu83",
@@ -11,6 +11,17 @@
             "fps": "240",
             "bypass": "X",
             "video": "https://www.youtube.com/watch?v=iD4KeBiXQ6E"
+        },
+        {
+            "player": "chicchoco98",
+            "level": "SUBVERSIVE",
+            "creators": [
+                "Snowr33de & More"
+            ],
+            "id": "20937583",
+            "fps": "240",
+            "bypass": "o",
+            "video": "https://www.youtube.com/watch?v=LkkY5-puluk"
         }
     ]
 }
