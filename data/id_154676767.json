@@ -1,6 +1,13 @@
 {
     "password": "",
-    "records": [],
+    "records": [
+        {
+            "user": "muck",
+            "link": "https://www.youtube.com/watch?v=bv42HZHY740",
+            "percent": 100,
+            "hz": 240
+        }
+    ],
     "id": 154676767,
     "name": "RuneIzer",
     "listName": "Sovereign",
